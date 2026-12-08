@@ -4,28 +4,29 @@ import { contactHref } from '../data/site';
 
 const PATHS = [
   {
+    kicker: 'Pro jednotlivce',
+    title: 'Otevřený termín',
+    points: [
+      'Kurz na 1–3 hodiny',
+      'Malá skupina z různých firem',
+      'Přinesete si vlastní úkol',
+      '1 000 Kč za osobu, platba převodem nebo QR kódem',
+    ],
+    cta: 'Vybrat termín',
+    href: '#terminy',
+    primary: true,
+  },
+  {
     kicker: 'Pro firmy',
     title: 'Uzavřená skupina pro váš tým',
     points: [
       'Jen vaši lidé, žádní cizí účastníci',
       'Pracujeme na vašich datech a úkolech',
-      'Před školením 20min úvodní hovor',
-      'Platba na fakturu',
+      'Před školením krátký úvodní hovor',
+      'Cena podle počtu lidí, platba na fakturu',
     ],
-    cta: 'Poptat školení pro firmu',
+    cta: 'Poptat školení pro tým',
     href: contactHref('skoleni-firma'),
-    primary: true,
-  },
-  {
-    kicker: 'Pro jednotlivce',
-    title: 'Otevřený termín',
-    points: [
-      'Skupina 6–12 lidí z různých firem',
-      'Přinesete si vlastní úkol',
-      'Platba převodem nebo QR kódem',
-    ],
-    cta: 'Vybrat termín',
-    href: '#terminy',
     primary: false,
   },
 ];

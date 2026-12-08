@@ -9,10 +9,11 @@ import { contactHref } from '../data/site';
     <div class="split-head">
       <div>
         <span class="eyebrow">Katalog školení</span>
-        <h2>Vyberte kurz podle toho, kdo se bude učit.</h2>
+        <h2>Krátké kurzy na 1 až 3 hodiny. Vyberte si podle toho, co děláte.</h2>
       </div>
       <p>
-        Každý kurz stavím na úkolech vašeho týmu, ne na ukázkách z prezentace. Obsah doladíme na úvodním hovoru.
+        Každý kurz stojí na úkolu, který si přinesete. Žádné ukázky z prezentace. Odejdete s agentem, který vám
+        šetří čas.
       </p>
     </div>
 
@@ -50,7 +51,7 @@ import { contactHref } from '../data/site';
                 {c.price ? (
                   <>
                     <strong>{formatPrice(c.price)}</strong>
-                    {c.priceNote && <span> / {c.priceNote}</span>}
+                    <span> {c.priceNote ?? 'za osobu'}</span>
                   </>
                 ) : (
                   <strong>Cena na dotaz</strong>
@@ -58,14 +59,18 @@ import { contactHref } from '../data/site';
               </p>
               <div class="course__actions">
                 <a
-                  href={contactHref('skoleni-firma', c.id)}
+                  href="#terminy"
                   class={'btn btn--sm ' + (c.featured ? 'btn--light' : 'btn--blue')}
-                  aria-label={`Chci kurz ${c.title} pro firmu`}
+                  aria-label={`Termíny kurzu ${c.title}`}
                 >
-                  Chci pro firmu
-                </a>
-                <a href="#terminy" class="btn btn--sm btn--ghost" aria-label={`Termíny kurzu ${c.title}`}>
                   Termíny
+                </a>
+                <a
+                  href={contactHref('skoleni-firma', c.id)}
+                  class="btn btn--sm btn--ghost"
+                  aria-label={`Kurz ${c.title} pro celý tým`}
+                >
+                  Pro celý tým
                 </a>
               </div>
             </div>
@@ -73,7 +78,7 @@ import { contactHref } from '../data/site';
         ))
       }
     </ul>
-    <p class="price-note">Ceny bez DPH. Kurz pro firmu je uzavřená skupina jen pro váš tým.</p>
+    <p class="price-note">Ceny za osobu bez DPH. Pro celý tým udělám kurz jako uzavřenou skupinu, cenu domluvíme.</p>
   </div>
 </section>
 

@@ -39,7 +39,7 @@ export const courseSchemas = COURSES.map((c) => ({
           '@type': 'Offer',
           price: c.price,
           priceCurrency: 'CZK',
-          category: 'Firemní školení',
+          category: 'Cena za osobu',
         },
       }
     : {}),

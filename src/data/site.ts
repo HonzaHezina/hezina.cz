@@ -17,8 +17,8 @@ export const SITE = {
 /** Hodnoty selectu „Mám zájem o" v kontaktním formuláři. Klíče se používají
  *  i v query parametru `?zajem=` u tlačítek, která formulář předvyplňují. */
 export const INTERESTS = [
-  { id: 'skoleni-firma', label: 'Školení pro firmu', submit: 'Poptat školení' },
-  { id: 'otevreny-termin', label: 'Otevřený termín', submit: 'Chci na otevřený termín' },
+  { id: 'otevreny-termin', label: 'Kurz pro sebe (otevřený termín)', submit: 'Chci na kurz' },
+  { id: 'skoleni-firma', label: 'Školení pro celý tým', submit: 'Poptat školení pro tým' },
   { id: 'diagnostika', label: 'Diagnostika', submit: 'Objednat diagnostiku' },
   { id: 'asistent', label: 'AI asistent na míru', submit: 'Poptat AI asistenta' },
   { id: 'jine', label: 'Jiné', submit: 'Odeslat' },

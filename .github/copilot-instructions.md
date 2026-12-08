@@ -25,9 +25,9 @@ navazující cesta: blok `#ai-asistent` na titulce, plný obsah na
 ji použít a kde ne."* žije v `AssistantIntro.astro`.
 
 Nabídka:
-1. **Školení AI agentů**: katalog v `src/data/courses.ts`. Známá cena jen
-   „AI v každodenní práci týmu" 18 000 Kč / skupina do 12 lidí, ostatní
-   `price: null` → „Cena na dotaz". Nevymýšlet.
+1. **Školení AI agentů**: katalog v `src/data/courses.ts`. Primárně pro
+   jednotlivce: kurzy na 1–3 h, cca 1 000 Kč za osobu. Pro celý tým
+   uzavřená skupina, cena na dotaz. `price: null` → „Cena na dotaz".
 2. **Provozní diagnostika**: 40 000 Kč, ~1 týden.
 3. **Implementace AI asistenta**: 50 000 Kč jednorázově + 15 000 Kč měsíčně.
 
@@ -42,7 +42,7 @@ Anti-buzzword tón: žádná „transformace", „disrupce", „AI-first", „sy
 Krátké věty, minimum pomlček. Žádné pseudopřesné statistiky a žádné
 vymyšlené citace.
 
-Primární CTA titulky je **„Poptat školení"**. V bloku AI asistenta a na
+Primární CTA titulky je **„Vybrat kurz"** (sekundární „Školení pro celý tým"). V bloku AI asistenta a na
 `/ai-pro-firmy` je CTA „Objednat diagnostiku". Kontakt je jeden formulář se
 selectem „Mám zájem o". Tlačítka ho předvyplňují přes
 `contactHref()` → `?zajem=…&kurz=…#kontakt`.

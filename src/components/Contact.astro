@@ -12,7 +12,7 @@ import { INTERESTS, SITE, type InterestId } from '../data/site';
 interface Props {
   defaultInterest?: InterestId;
 }
-const { defaultInterest = 'skoleni-firma' } = Astro.props;
+const { defaultInterest = 'otevreny-termin' } = Astro.props;
 const isTraining = defaultInterest === 'skoleni-firma' || defaultInterest === 'otevreny-termin';
 const defaultSubmit = INTERESTS.find((i) => i.id === defaultInterest)?.submit ?? 'Odeslat';
 ---

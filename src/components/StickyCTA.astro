@@ -3,7 +3,7 @@ interface Props {
   label?: string;
   href?: string;
 }
-const { label = 'Poptat školení', href = '?zajem=skoleni-firma#kontakt' } = Astro.props;
+const { label = 'Vybrat termín', href = '#terminy' } = Astro.props;
 ---
 
 <a href={href} class="sticky-cta" id="sticky-cta" tabindex="-1" aria-hidden="true">

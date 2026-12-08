@@ -46,8 +46,11 @@ studeného trafficu. Je to legitimizace („není to amatér"), ne lead-gen tryc
   v `AssistantIntro` (hlavička bloku `#ai-asistent` a h1 podstránky).
 - **Nabídka má hierarchii:**
   1. **Školení AI agentů**: hlavní nabídka, katalog 6 kurzů (`Courses`).
-     Známá cena: „AI v každodenní práci týmu" 18 000 Kč / skupina do 12 lidí.
-     Ostatní ceny doplní Honza.
+     Primárně **pro jednotlivce na otevřených termínech: kurzy na 1–3 h
+     (průměr ~2 h), cca 1 000 Kč za osobu** (zadání 2026-12-08). Délky
+     jednotlivých kurzů v `courses.ts` jsou výchozí odhad, Honza je potvrdí.
+     Uzavřená skupina pro firmu je sekundární varianta s cenou na dotaz.
+     (Dřívější 18 000 Kč / skupina už neplatí.)
   2. **Provozní diagnostika**: 40 000 Kč jednorázově, ~1 týden. Vstupní bod
      navazující cesty. Výstup je dokument (co automatizovat, co ne, co se
      rozbije dřív, než se dostane k AI). Cena je odečitatelná od
@@ -76,8 +79,9 @@ studeného trafficu. Je to legitimizace („není to amatér"), ne lead-gen tryc
 - **Modelová čísla nejsou reference.** `Cases` obsahuje modelové scénáře
   (problem/solution/metrics popsané jako "modelová", ne měřená), bez citací
   přisuzovaných vymyšlené osobě ("— majitel firmy" apod.).
-- **Primární CTA titulky je „Poptat školení"** (Nav, Hero „Poptat školení
-  pro firmu", StickyCTA). V bloku `#ai-asistent` a na `/ai-pro-firmy` je CTA
+- **Primární CTA titulky je „Vybrat kurz"** (Nav, Hero → `#skoleni`),
+  StickyCTA „Vybrat termín" → `#terminy`. Sekundární „Školení pro celý tým"
+  vede na kontakt. V bloku `#ai-asistent` a na `/ai-pro-firmy` je CTA
   „Objednat diagnostiku". Kontakt je **jeden formulář** se selectem „Mám
   zájem o" (`INTERESTS` v `src/data/site.ts`). Text submit tlačítka se řídí
   vybraným zájmem. Tlačítka formulář předvyplňují odkazem
