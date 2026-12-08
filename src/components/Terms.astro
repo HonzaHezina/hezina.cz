@@ -48,7 +48,7 @@ const seats = (n: number) => (n === 0 ? 'Obsazeno' : n === 1 ? 'Volné 1 místo'
                 <strong class="term__price">{formatPrice(t.price)}</strong>
               </div>
               {t.seatsLeft > 0 ? (
-                <a href={t.signupUrl} class="btn btn--blue term__cta" target="_blank" rel="noopener">
+                <a href={t.signupUrl} class="btn btn--accent term__cta" target="_blank" rel="noopener">
                   Přihlásit se <Icon name="external" size={15} />
                 </a>
               ) : (

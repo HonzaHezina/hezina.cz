@@ -51,14 +51,14 @@ const VERDICTS: Record<string, { title: string; body: string; cta: string; href:
     body: 'Vaše firma má jasnou rutinu, data v pořádku a víte, co chcete. Doporučuji rovnou plnou implementaci AI asistenta. Návratnost typicky za 4–8 týdnů.',
     cta: 'Domluvit hovor o implementaci',
     href: '?zajem=asistent#kontakt',
-    accent: 'oklch(0.48 0.14 252)',
+    accent: 'oklch(0.5 0.13 40)',
   },
   audit: {
     title: 'Začněte diagnostikou.',
     body: 'Než investujete do implementace, vyplatí se zmapovat, kde vás to reálně brzdí. Diagnostika za 40 000 Kč vám dá konkrétní plán, i kdybyste pokračovali bez mě. Pokud budeme pokračovat implementací, cena se odečte.',
     cta: 'Mám zájem o diagnostiku',
     href: '?zajem=diagnostika#kontakt',
-    accent: 'oklch(0.55 0.16 230)',
+    accent: 'oklch(0.55 0.1 66)',
   },
   training: {
     title: 'Začněte školením.',
@@ -119,7 +119,7 @@ const VERDICTS: Record<string, { title: string; body: string; cta: string; href:
         <h3 class="fc__verdict-title" id="fc-verdict-title"></h3>
         <p class="fc__verdict-body" id="fc-verdict-body"></p>
         <div class="fc__verdict-actions">
-          <a href="#kontakt" class="btn btn--blue btn--lg" id="fc-verdict-cta"></a>
+          <a href="#kontakt" class="btn btn--accent btn--lg" id="fc-verdict-cta"></a>
           <button type="button" class="btn btn--ghost" id="fc-reset">Spustit znovu</button>
         </div>
       </div>
@@ -177,7 +177,7 @@ const VERDICTS: Record<string, { title: string; body: string; cta: string; href:
     const v = VERDICTS[getVerdict()];
     quizEl.style.display = 'none';
     verdictEl.style.display = '';
-    verdictEl.style.setProperty('--accent', v.accent);
+    verdictEl.style.setProperty('--verdict', v.accent);
     verdictTitle.textContent = v.title;
     verdictBody.textContent = v.body;
     verdictCta.textContent = v.cta;

@@ -25,33 +25,38 @@ sekce `NoBS`). Systém, ne kouzlo.
 Světlý režim výchozí, tmavý přes `:root[data-theme="dark"]` (přepínač v Nav +
 `prefers-color-scheme` fallback, iniciováno inline scriptem v `<head>` proti FOUC).
 
+**Teplá paleta (od 2026-12-08)** je sladěná s portrétem na webu (`public/jan-hezina.webp`):
+rezavé a terakotové tóny pozadí fotky, písková a krémová, espresso hnědá. Dřívější
+modrá (`--blue*`) je přejmenovaná na `--accent*` a třída `.btn--blue` na `.btn--accent`.
+Kontrast všech dvojic text/pozadí níže je ≥ 4.5:1 (ověřeno výpočtem).
+
 | Token | Light (`oklch`) | Dark (`oklch`) | Použití |
 |---|---|---|---|
-| `--bg` / `bg-bg` | `0.992 0.003 250` | `0.16 0.012 255` | hlavní pozadí stránky |
-| `--bg-soft` / `bg-bg-soft` | `0.972 0.006 250` | `0.20 0.014 255` | pozadí `.section--soft` |
-| `--bg-card` / `bg-bg-card` | `1 0 0` | `0.22 0.016 255` | karty, panely |
-| `--ink` / `text-ink` | `0.18 0.022 255` | `0.96 0.005 250` | primární text, nadpisy |
-| `--ink-soft` / `text-ink-soft` | `0.42 0.018 255` | `0.78 0.01 250` | sekundární text |
-| `--ink-mute` / `text-ink-mute` | `0.58 0.014 255` | `0.62 0.012 250` | terciární text, popisky |
-| `--line` / `border-line` | `0.91 0.008 255` | `0.30 0.018 255` | jemné bordery |
-| `--line-strong` / `border-line-strong` | `0.84 0.012 255` | `0.38 0.020 255` | výraznější bordery |
-| `--blue` / `text-blue` `bg-blue` | `0.48 0.14 252` | `0.72 0.14 240` | primární accent (CTA, odkazy, aktivní stavy) |
-| `--blue-deep` / `bg-blue-deep` | `0.36 0.13 254` | `0.78 0.13 235` | hover primárního CTA |
-| `--blue-soft` / `bg-blue-soft` | `0.94 0.025 252` | `0.28 0.06 252` | jemné pozadí (chip, badge) |
-| `--blue-glow` | `0.78 0.12 230` | `0.78 0.14 230` | eyebrow tečka, kontaktní accent |
-| `--surface-ink` | `0.20 0.024 255` | `0.11 0.014 255` | tmavá plocha v obou režimech: karta „Co se naučíte", karta pro firmy `#ai-asistent`, zvýrazněný kurz |
-| `--surface-ink-raised` | `0.25 0.024 255` | `0.17 0.016 255` | hover / vnořená plocha na `--surface-ink` |
-| `--on-ink` | `0.97 0.004 250` | (stejné) | text na `--surface-ink` |
-| `--on-ink-soft` | `0.80 0.012 250` | (stejné) | sekundární text na `--surface-ink` |
-| `--on-ink-mute` | `0.68 0.014 250` | (stejné) | popisky na `--surface-ink` |
-| `--on-ink-line` | `0.34 0.022 255` | `0.28 0.020 255` | linky na `--surface-ink` |
-| `--on-ink-accent` | `0.80 0.11 232` | (stejné) | štítky a ikony na `--surface-ink` |
+| `--bg` / `bg-bg` | `0.982 0.008 80` (krémová) | `0.18 0.012 50` | hlavní pozadí stránky |
+| `--bg-soft` / `bg-bg-soft` | `0.958 0.016 76` (písková) | `0.21 0.014 50` | pozadí `.section--soft` |
+| `--bg-card` / `bg-bg-card` | `0.995 0.004 80` | `0.235 0.015 50` | karty, panely |
+| `--ink` / `text-ink` | `0.24 0.024 48` (espresso) | `0.95 0.01 80` | primární text, nadpisy |
+| `--ink-soft` / `text-ink-soft` | `0.43 0.026 52` | `0.80 0.015 70` | sekundární text |
+| `--ink-mute` / `text-ink-mute` | `0.51 0.024 56` | `0.67 0.018 65` | terciární text, popisky |
+| `--line` / `border-line` | `0.90 0.016 72` | `0.31 0.018 50` | jemné bordery |
+| `--line-strong` / `border-line-strong` | `0.82 0.022 66` | `0.39 0.020 50` | výraznější bordery |
+| `--accent` / `text-accent` `bg-accent` | `0.50 0.13 40` (terakota) | `0.73 0.12 52` | primární akcent: CTA, odkazy, aktivní stavy |
+| `--accent-deep` | `0.41 0.115 38` | `0.80 0.10 60` | hover CTA, text odkazů |
+| `--accent-soft` | `0.94 0.03 62` | `0.30 0.05 45` | jemné pozadí (chip, badge) |
+| `--accent-glow` | `0.80 0.10 68` (písková) | `0.80 0.10 68` | světlý akcent |
+| `--surface-ink` | `0.24 0.026 45` (espresso) | `0.13 0.012 50` | tmavá plocha v obou režimech: karta „Co se naučíte", karta pro firmy, zvýrazněný kurz |
+| `--surface-ink-raised` | `0.29 0.028 45` | `0.19 0.015 50` | hover / vnořená plocha na `--surface-ink` |
+| `--on-ink` | `0.97 0.01 80` | (stejné) | text na `--surface-ink` |
+| `--on-ink-soft` | `0.83 0.02 70` | (stejné) | sekundární text na `--surface-ink` |
+| `--on-ink-mute` | `0.70 0.025 65` | (stejné) | popisky na `--surface-ink` |
+| `--on-ink-line` | `0.37 0.028 45` | `0.30 0.020 50` | linky na `--surface-ink` |
+| `--on-ink-accent` | `0.80 0.10 68` | (stejné) | štítky a ikony na `--surface-ink` |
 
-**Změny 2026-12:** `--ink-mute` (light) 0.58 → 0.52 kvůli kontrastu ≥ 4.5:1.
-Tokeny `--surface-ink*` a `--on-ink*` jsou odvozené z dřívějších natvrdo
-psaných hodnot u `.contact` / `.cta-strip--dark`. Nové komponenty berou
-tmavé plochy jen z nich. Starší CSS ještě obsahuje natvrdo psané `oklch()`,
-postupně je převádět.
+Starší CSS ještě obsahuje natvrdo psané `oklch()`. Při převodu na teplou paletu
+dostaly všechny studené odstíny (200–270°) teplý odstín: neutrální šedé 55°,
+akcenty 42°, světlé akcenty 66°. Zelená (hotovo) a červená (chyby) zůstaly.
+Postupně je převádět na tokeny. Favicon je terakotový `#9e4421`, `theme-color`
+krémová `#fcf9f3` / tmavá `#1d1410`.
 
 **Pravidlo:** nová barva nevzniká ad-hoc v komponentě. Chybí-li token, přidej ho
 sem nejdřív a zdůvodni proč — nehardcoduj `oklch()`/hex přímo do `.astro` souboru.
@@ -82,13 +87,13 @@ mono kombinaci — je to záměrná součást stávajícího designu, nešaháme
 
 ## Komponentové vzory
 
-- **Primární CTA** (`.btn--primary` / `.btn--blue`): `bg-blue` pozadí, bílý/cream text, pill nebo `radius-md`, hover `bg-blue-deep`, šipka `→` jako suffix span.
+- **Primární CTA** (`.btn--primary` / `.btn--accent`): `bg-accent` pozadí, bílý/cream text, pill nebo `radius-md`, hover `bg-accent-deep`, šipka `→` jako suffix span.
 - **Ghost tlačítko** (`.btn--ghost`): outline `border-line-strong`, transparentní pozadí, hover tmavší border.
 - **Eyebrow label**: malý mono/uppercase label nad `<h2>`. Od 2026-12 bez tečky (`.dot` je skrytá) a ne u každé sekce. Rytmus se střídá.
 - **Split head** (`.split-head`): h2 vlevo, lead vpravo. Nadpis je jedna věta, bez vynuceného `<br>`.
 - **Ikony** (`Icon.astro`): inline SVG, stroke, `currentColor`. Místo textových ✓ → ↗.
 - **Section head**: eyebrow → h2 → krátký lead odstavec, `text-ink-soft`, max ~60ch šířka.
-- **Tab/pill přepínače** (Services, Cases): aktivní stav `border-blue` + `box-shadow` glow, neaktivní `border-line`.
+- **Tab/pill přepínače** (Services, Cases): aktivní stav `border-accent` + `box-shadow` glow, neaktivní `border-line`.
 - **Karta** (`.price-card`, `.jarvis-card`, `.benefit-preview`): `bg-bg-card`, `border-line`, `radius-lg`, jemný stín.
 - Ikony: inline SVG (stroke, `currentColor`), ne emoji, ne ikonový font.
 
