@@ -12,7 +12,7 @@ const LEARN = [
 
 <section class="hero" id="top">
   <div class="container hero__inner">
-    <div class="hero__copy">
+    <div class="hero__copy" data-reveal>
       <span class="eyebrow">Školení AI agentů · kurzy na 1–3 hodiny</span>
       <h1>AI agenty už máte. <span class="hero__h1-soft">Naučím vás s nimi pracovat.</span></h1>
       <p class="hero__lead">
@@ -39,19 +39,33 @@ const LEARN = [
       </ul>
     </div>
 
-    <aside class="learn-card" aria-labelledby="learn-title">
-      <p class="learn-card__kicker mono" id="learn-title">Co se naučíte</p>
-      <ol class="learn-card__list">
-        {
-          LEARN.map((item, i) => (
-            <li>
-              <span class="learn-card__num mono">{String(i + 1).padStart(2, '0')}</span>
-              <span>{item}</span>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="learn-card__foot">Stroj vykonává, člověk rozhoduje.</p>
-    </aside>
+    <div class="hero__visual" data-reveal>
+      <figure class="hero__photo">
+        <img
+          src="/jan-hezina.webp"
+          alt="Jan Hezina, lektor"
+          width="800"
+          height="1000"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
+
+      <aside class="learn-card" aria-labelledby="learn-title">
+        <p class="learn-card__kicker mono" id="learn-title">Co se naučíte</p>
+        <ol class="learn-card__list">
+          {
+            LEARN.map((item, i) => (
+              <li>
+                <span class="learn-card__num mono">{String(i + 1).padStart(2, '0')}</span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="learn-card__foot">Stroj vykonává, člověk rozhoduje.</p>
+      </aside>
+    </div>
   </div>
 </section>

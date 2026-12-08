@@ -1,0 +1,14 @@
+---
+// Nástroje, se kterými se na kurzech pracuje (vychází z obsahu kurzů v
+// src/data/courses.ts). Statický řádek, žádný autoplay carousel (DESIGN_SYSTEM.md).
+const TOOLS = ['Microsoft 365 Copilot', 'ChatGPT', 'Claude', 'GitHub Copilot', 'Claude Code', 'n8n', 'Power Automate', 'OpenClaw', 'Hermes'];
+---
+
+<section class="tools" aria-label="Nástroje, se kterými na kurzech pracujeme">
+  <div class="container tools__inner">
+    <p class="tools__label mono">Na kurzech pracujeme s</p>
+    <ul class="tools__list">
+      {TOOLS.map((t) => <li>{t}</li>)}
+    </ul>
+  </div>
+</section>

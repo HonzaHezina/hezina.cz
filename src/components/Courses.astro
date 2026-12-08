@@ -6,7 +6,7 @@ import { contactHref } from '../data/site';
 
 <section class="section section--soft" id="skoleni">
   <div class="container">
-    <div class="split-head">
+    <div class="split-head" data-reveal>
       <div>
         <span class="eyebrow">Katalog školení</span>
         <h2>Krátké kurzy na 1 až 3 hodiny. Vyberte si podle toho, co děláte.</h2>
@@ -27,8 +27,13 @@ import { contactHref } from '../data/site';
 
     <ul class="courses" id="courses">
       {
-        COURSES.map((c) => (
-          <li class={'course' + (c.featured ? ' course--featured' : '')} data-audience={c.audience.join(' ')}>
+        COURSES.map((c, i) => (
+          <li
+            class={'course' + (c.featured ? ' course--featured' : '')}
+            data-audience={c.audience.join(' ')}
+            data-reveal
+            style={`--reveal-delay: ${(i % 3) * 70}ms`}
+          >
             <div class="course__top">
               <span class="course__tag mono">{c.tag}</span>
               <span class="course__duration mono">{c.duration}</span>

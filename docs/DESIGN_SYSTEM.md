@@ -99,7 +99,11 @@ mono kombinaci — je to záměrná součást stávajícího designu, nešaháme
 
 ## Pohyb
 
-Decentní přechody (150–300 ms) na hover/aktivní stavech. Respektovat
+Decentní přechody (150–300 ms) na hover/aktivní stavech. Od 2026-12: prvky
+s `data-reveal` jemně najedou při scrollu (IntersectionObserver v `Layout.astro`,
+jen když má `<html>` třídu `.js`, takže bez JS je vše vidět). Karty kurzů se při
+hoveru zvednou o 4 px. Celé pozadí má jemnou papírovou texturu (`body::before`,
+SVG šum, opacity 0.05). Respektovat
 `prefers-reduced-motion`. Žádné agresivní animace, žádný autoplay carousel.
 
 ## Interaktivita — bez frameworku

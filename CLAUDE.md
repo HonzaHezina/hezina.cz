@@ -22,7 +22,7 @@ ne jako framework island.
 ## Pozicování (jak mluvit o produktu)
 
 > **Titulka je krátká a vede k jedné akci (vybrat kurz → přihlásit se):**
-> Hero → Courses → Terms → About (lektor) → FAQ (jen školení) →
+> Hero (s portrétem) → ToolStrip → Courses → Terms → About (lektor) → FAQ (jen školení) →
 > AssistantTeaser (#ai-asistent, odkaz na /ai-pro-firmy) → Contact. Nové
 > sekce na titulku přidávat jen se zadáním. Vysvětlující obsah patří na
 > podstránky: školení → `/jak-skolim` (odkaz pod katalogem), diagnostika
@@ -165,7 +165,8 @@ src/
 │   └── schema.ts              # schema.org Person / Course / Service
 ├── components/
 │   ├── Nav.astro               # prop home; + <script> scroll/mobile menu/theme toggle
-│   ├── Hero.astro              # školení: H1 + karta „Co se naučíte"
+│   ├── Hero.astro              # školení: H1 (serif akcent) + portrét s překrývající kartou „Co se naučíte"
+│   ├── ToolStrip.astro         # „Na kurzech pracujeme s": nástroje z obsahu kurzů, statický řádek
 │   ├── Courses.astro           # #skoleni, katalog + <script> filtr (aria-pressed)
 │   ├── Terms.astro             # #terminy + <script> odběr „Hlídat termíny"
 │   ├── AssistantTeaser.astro   # #ai-asistent na titulce: kompaktní karta s cenami + odkaz na /ai-pro-firmy
@@ -176,7 +177,7 @@ src/
 │   ├── AssistantDemo.astro     # obal pro JarvisDemo
 │   ├── JarvisDemo.astro        # + <script> simulace chatu (dřív v Hero)
 │   ├── MagicVsOps.astro
-│   ├── About.astro             # #lektor + citace z testimonials.ts
+│   ├── About.astro             # #lektor: kulatý výřez portrétu + citát, praxe, projekty; citace z testimonials.ts
 │   ├── FAQ.astro               # čisté <details>, skupiny training/implementation (prop groups)
 │   ├── Contact.astro           # jeden formulář + <script> validace, předvyplnění, fetch na n8n
 │   ├── Footer.astro            # prop home
