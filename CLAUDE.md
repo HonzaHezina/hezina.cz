@@ -55,7 +55,9 @@ studeného trafficu. Je to legitimizace („není to amatér"), ne lead-gen tryc
   1. **Školení AI agentů**: hlavní nabídka, katalog 6 kurzů (`Courses`).
      Primárně **pro jednotlivce na otevřených termínech: kurzy na 1–3 h
      (průměr ~2 h), cca 1 000 Kč za osobu** (zadání 2026-12-08). Délky
-     jednotlivých kurzů v `courses.ts` jsou výchozí odhad, Honza je potvrdí.
+     jednotlivých kurzů v `courses.ts` potvrdil Honza. **V copy jsou to
+     „intenzivní kurzy", nikdy „krátké kurzy na 1–3 h"**: délka je jen
+     údaj na kartě kurzu, ne argument (jinak to vyzní jako odfláknuté).
      Uzavřená skupina pro firmu je sekundární varianta s cenou na dotaz.
      (Dřívější 18 000 Kč / skupina už neplatí.)
   2. **Provozní diagnostika**: 40 000 Kč jednorázově, ~1 týden. Vstupní bod

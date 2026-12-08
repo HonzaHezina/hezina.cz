@@ -118,7 +118,8 @@ const defaultSubmit = INTERESTS.find((i) => i.id === defaultInterest)?.submit ??
 
 <script>
   import { COURSES } from '../data/courses';
-  import { INTERESTS, SITE } from '../data/site';
+  import { INTERESTS } from '../data/site';
+  import { mailtoHref, postToWebhook } from '../scripts/post';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -263,13 +264,21 @@ const defaultSubmit = INTERESTS.find((i) => i.id === defaultInterest)?.submit ??
         fd.append('people', peopleInput.value);
       }
       fd.append('website', websiteInput.value);
-      const res = await fetch(SITE.contactEndpoint, { method: 'POST', body: fd });
-      if (!res.ok) throw new Error('bad response');
+      await postToWebhook(fd);
       form.hidden = true;
       successEl.hidden = false;
       document.getElementById('cform-success-msg')?.focus();
     } catch {
-      errorEl.textContent = `Odeslání se nepovedlo. Zkuste to prosím znovu nebo napište přímo na ${SITE.email}.`;
+      // Webhook nedostupný: nabídnout odeslání stejné zprávy e-mailem, ať se poptávka neztratí.
+      const interest = INTERESTS.find((i) => i.id === interestSelect.value)?.label ?? 'Poptávka';
+      const body = `Jméno: ${nameInput.value.trim()}
+E-mail: ${emailInput.value.trim()}
+${composeMessage()}`;
+      const link = document.createElement('a');
+      link.href = mailtoHref(`Z webu: ${interest}`, body);
+      link.className = 'btn btn--ghost cform__fallback';
+      link.textContent = 'Odeslat e-mailem';
+      errorEl.replaceChildren('Formulář se teď nepodařilo odeslat. Zprávu můžete poslat e-mailem, je už vyplněná.', link);
       errorEl.hidden = false;
     } finally {
       submitBtn.disabled = false;

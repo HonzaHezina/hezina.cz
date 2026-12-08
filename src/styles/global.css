@@ -3800,3 +3800,7 @@ body > .skip-link { position: absolute; z-index: 100; }
 @media (hover: hover) {
   .js .course[data-reveal].is-in:hover { transform: translateY(-4px); }
 }
+.contact .cform__error { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.contact .cform__error[hidden] { display: none; }
+.cform__fallback { margin-top: 2px; }
+.watch__status a { color: var(--accent-deep); font-weight: 500; }

@@ -63,7 +63,7 @@ const seats = (n: number) => (n === 0 ? 'Obsazeno' : n === 1 ? 'Volné 1 místo'
         <div class="terms-empty">
           <p class="terms-empty__title">Nové termíny připravuji.</p>
           <p class="terms-empty__body">
-            Nechte mi e-mail a dám vám vědět, jakmile vypíšu další. Nic jiného vám posílat nebudu.
+            Nechte mi e-mail, ozvu se s dalším termínem.
           </p>
         </div>
       )
@@ -96,6 +96,7 @@ const seats = (n: number) => (n === 0 ? 'Obsazeno' : n === 1 ? 'Volné 1 místo'
 
 <script>
   import { SITE } from '../data/site';
+  import { mailtoHref, postToWebhook } from '../scripts/post';
 
   const form = document.getElementById('watch-form') as HTMLFormElement;
   const email = document.getElementById('watch-email') as HTMLInputElement;
@@ -124,12 +125,16 @@ const seats = (n: number) => (n === 0 ? 'Obsazeno' : n === 1 ? 'Volné 1 místo'
       fd.append('interest', 'hlidat-terminy');
       fd.append('message', 'Hlídat termíny: pošlete mi e-mail, až vypíšete nový otevřený termín školení.');
       fd.append('website', '');
-      const res = await fetch(SITE.contactEndpoint, { method: 'POST', body: fd });
-      if (!res.ok) throw new Error('bad response');
+      await postToWebhook(fd);
       form.reset();
       status.textContent = 'Hotovo. Ozvu se, jakmile vypíšu nový termín.';
     } catch {
-      status.textContent = `Nepovedlo se. Napište mi prosím na ${SITE.email}.`;
+      const link = document.createElement('a');
+      link.href = mailtoHref('Hlídat termíny', `Pošlete mi prosím e-mail, až vypíšete nový termín.
+
+${email.value.trim()}`);
+      link.textContent = `napište mi na ${SITE.email}`;
+      status.replaceChildren('Nepovedlo se odeslat. Prosím ', link, '.');
       status.classList.add('is-error');
     } finally {
       submit.disabled = false;
