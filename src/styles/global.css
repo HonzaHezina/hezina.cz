@@ -3567,3 +3567,58 @@ div.about__body p + p { margin-top: 14px; }
   .contact-card { padding: 20px; }
   .contact-card__row .label { width: 64px; }
 }
+
+/* ============================================================
+   V3 — zkrácená titulka (2026-12): teaser pro firmy, kompaktní lektor
+   ============================================================ */
+.teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 52px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-ink);
+  color: var(--on-ink);
+}
+@media (max-width: 860px) { .teaser { grid-template-columns: minmax(0, 1fr); } }
+.teaser__kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-ink-accent); }
+.teaser__title { margin-top: 10px; color: var(--on-ink); font-size: clamp(26px, 3vw, 36px); line-height: 1.12; }
+.teaser__lead { margin-top: 14px; color: var(--on-ink-soft); font-size: 16.5px; max-width: 56ch; }
+.teaser__keyline {
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--on-ink-accent);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18px, 1.8vw, 21px);
+  color: var(--on-ink);
+}
+.teaser__side { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.teaser__prices { margin: 0; width: 100%; }
+.teaser__prices > div { padding: 12px 0; border-top: 1px solid var(--on-ink-line); }
+.teaser__prices > div:last-child { border-bottom: 1px solid var(--on-ink-line); }
+.teaser__prices dt { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-ink-mute); }
+.teaser__prices dd { margin: 4px 0 0; font-size: 20px; font-weight: 600; color: var(--on-ink); letter-spacing: -0.015em; }
+.teaser__prices dd span { font-size: 14px; font-weight: 400; color: var(--on-ink-soft); }
+@media (max-width: 560px) { .teaser__side .btn { width: 100%; } }
+
+.about__projects { margin-top: 18px; font-size: 14px; color: var(--ink-mute); max-width: 560px; line-height: 1.6; }
+.about__projects a { color: var(--blue-deep); font-weight: 500; }
+
+.terms-team {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 15.5px;
+}
+.terms-team a {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px;
+  color: var(--blue-deep); font-weight: 500; text-decoration: none;
+}
+.terms-team a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#lektor .about__creds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 480px) { #lektor .about__creds { grid-template-columns: minmax(0, 1fr); } }
+#cf-training:has(#cf-people-wrap[hidden]) { grid-template-columns: minmax(0, 1fr); }

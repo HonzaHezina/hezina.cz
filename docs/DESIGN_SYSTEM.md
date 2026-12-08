@@ -39,7 +39,7 @@ Světlý režim výchozí, tmavý přes `:root[data-theme="dark"]` (přepínač 
 | `--blue-deep` / `bg-blue-deep` | `0.36 0.13 254` | `0.78 0.13 235` | hover primárního CTA |
 | `--blue-soft` / `bg-blue-soft` | `0.94 0.025 252` | `0.28 0.06 252` | jemné pozadí (chip, badge) |
 | `--blue-glow` | `0.78 0.12 230` | `0.78 0.14 230` | eyebrow tečka, kontaktní accent |
-| `--surface-ink` | `0.20 0.024 255` | `0.11 0.014 255` | tmavá plocha v obou režimech: karta „Co se lidi naučí", předěl `#ai-asistent`, zvýrazněný kurz |
+| `--surface-ink` | `0.20 0.024 255` | `0.11 0.014 255` | tmavá plocha v obou režimech: karta „Co se naučíte", karta pro firmy `#ai-asistent`, zvýrazněný kurz |
 | `--surface-ink-raised` | `0.25 0.024 255` | `0.17 0.016 255` | hover / vnořená plocha na `--surface-ink` |
 | `--on-ink` | `0.97 0.004 250` | (stejné) | text na `--surface-ink` |
 | `--on-ink-soft` | `0.80 0.012 250` | (stejné) | sekundární text na `--surface-ink` |

@@ -18,8 +18,8 @@ JS, ne framework island.
 
 ## Pozicování
 
-Od 2026-12 je **hlavní nabídka titulky školení AI agentů** (H1 „Váš tým už
-má AI agenty. Naučím ho s nimi pracovat."). Diagnostika a AI asistent jsou
+Od 2026-12 je **hlavní nabídka titulky školení AI agentů** (H1 „AI agenty už
+máte. Naučím vás s nimi pracovat."). Diagnostika a AI asistent jsou
 navazující cesta: blok `#ai-asistent` na titulce, plný obsah na
 `/ai-pro-firmy`. Klíčová věta *„Neplatíte za AI. Platíte za to, že vím, kde
 ji použít a kde ne."* žije v `AssistantIntro.astro`.

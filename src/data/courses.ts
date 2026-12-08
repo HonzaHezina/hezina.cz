@@ -3,8 +3,7 @@
 //
 // Od 2026-12: kurzy jsou hlavně pro jednotlivce (otevřené termíny), cca 1 000 Kč
 // za osobu, délka 1–3 h, průměr ~2 h (zadání Honzy). Délky jednotlivých kurzů
-// jsou výchozí odhad podle rozsahu obsahu. TODO(Honza): potvrdit délku a cenu
-// u každého kurzu. `price: null` = web ukáže „Cena na dotaz".
+// potvrdil Honza 2026-12-08. `price: null` = web ukáže „Cena na dotaz".
 // Uzavřená skupina pro firmu má cenu na dotaz (TrainingPaths.astro).
 
 export type Audience = 'netech' | 'tech' | 'vedeni';

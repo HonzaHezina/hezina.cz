@@ -1,23 +1,14 @@
 ---
+// Titulka vede k jedné akci: vybrat kurz a přihlásit se. Vše vysvětlující
+// (diagnostika, AI asistent, ukázky, kalkulačka, kvíz) je na /ai-pro-firmy.
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
-import Crossroads from '../components/Crossroads.astro';
-import Objections from '../components/Objections.astro';
 import Courses from '../components/Courses.astro';
-import TrainingPaths from '../components/TrainingPaths.astro';
 import Terms from '../components/Terms.astro';
-import TrainingProcess from '../components/TrainingProcess.astro';
-import AssistantIntro from '../components/AssistantIntro.astro';
-import Process from '../components/Process.astro';
-import Services from '../components/Services.astro';
-import Pricing from '../components/Pricing.astro';
-import AssistantDemo from '../components/AssistantDemo.astro';
-import MagicVsOps from '../components/MagicVsOps.astro';
-import AssistantMore from '../components/AssistantMore.astro';
 import About from '../components/About.astro';
-import Projects from '../components/Projects.astro';
 import FAQ from '../components/FAQ.astro';
+import AssistantTeaser from '../components/AssistantTeaser.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import StickyCTA from '../components/StickyCTA.astro';
@@ -27,30 +18,12 @@ import { courseSchemas, personSchema, serviceSchemas } from '../data/schema';
 <Layout jsonLd={[personSchema, ...courseSchemas, ...serviceSchemas]}>
   <Nav />
   <main id="main">
-    <!-- ── ŠKOLENÍ (hlavní nabídka) ── -->
     <Hero />
-    <Crossroads />
-    <Objections />
     <Courses />
-    <TrainingPaths />
     <Terms />
-    <TrainingProcess />
-
-    <!-- ── AI ASISTENT PRO FIRMU (navazující cesta, detail na /ai-pro-firmy) ── -->
-    <AssistantIntro />
-    <Process />
-    <Services />
-    <Pricing />
-    <AssistantDemo />
-    <MagicVsOps />
-    <AssistantMore />
-
-    <!-- ── DŮVĚRA A ODPOVĚDI ── -->
     <About />
-    <Projects />
-    <FAQ />
-
-    <!-- ── KONTAKT ── -->
+    <FAQ groups={['training']} />
+    <AssistantTeaser />
     <Contact />
   </main>
   <Footer />

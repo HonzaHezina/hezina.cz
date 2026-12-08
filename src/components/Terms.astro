@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { COURSES, formatPrice } from '../data/courses';
 import { TERMS } from '../data/terms';
+import { contactHref } from '../data/site';
 
 const today = new Date().toISOString().slice(0, 10);
 const upcoming = TERMS.filter((t) => t.date >= today).sort((a, b) => a.date.localeCompare(b.date));
@@ -20,7 +21,7 @@ const seats = (n: number) => (n === 0 ? 'Obsazeno' : n === 1 ? 'Volné 1 místo'
         <span class="eyebrow">Otevřené termíny</span>
         <h2>Vyberte si termín.</h2>
       </div>
-      <p>Malá skupina z různých firem. Každý si přinese vlastní úkol a odejde s agentem, který ho řeší.</p>
+      <p>Malá skupina, vlastní úkol, 1 000 Kč za osobu. Platíte převodem nebo QR kódem.</p>
     </div>
 
     {
@@ -85,6 +86,11 @@ const seats = (n: number) => (n === 0 ? 'Obsazeno' : n === 1 ? 'Volné 1 místo'
       </div>
       <p class="watch__status" id="watch-status" role="status" aria-live="polite"></p>
     </form>
+
+    <p class="terms-team">
+      Chcete kurz pro celý tým? Udělám ho jako uzavřenou skupinu na vašich úkolech.{' '}
+      <a href={contactHref('skoleni-firma')}>Napište mi <Icon name="arrow" size={14} /></a>
+    </p>
   </div>
 </section>
 

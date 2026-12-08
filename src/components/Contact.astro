@@ -22,11 +22,8 @@ const defaultSubmit = INTERESTS.find((i) => i.id === defaultInterest)?.submit ??
     <div class="contact">
       <div>
         <span class="eyebrow">Kontakt</span>
-        <h2 style="margin-top: 14px">Napište, co potřebujete.</h2>
-        <p>
-          Pár vět stačí. Ozvu se do 24 hodin a domluvíme krátký hovor. Pokud školení ani AI u vás nedává smysl,
-          řeknu vám to rovnou. Žádný prodejní tlak.
-        </p>
+        <h2 style="margin-top: 14px">Máte otázku? Napište mi.</h2>
+        <p>Ke kurzu, ke školení pro tým nebo k AI ve firmě. Ozvu se do 24 hodin.</p>
 
         <div class="contact-card" style="margin-top: 32px">
           <a class="contact-card__row" href={`mailto:${SITE.email}`}>
@@ -63,7 +60,7 @@ const defaultSubmit = INTERESTS.find((i) => i.id === defaultInterest)?.submit ??
               <div class="err" id="cf-name-err" hidden></div>
             </div>
             <div>
-              <label for="cf-company">Firma</label>
+              <label for="cf-company">Firma <span class="opt">(nepovinné)</span></label>
               <input id="cf-company" name="company" type="text" placeholder="Firma s.r.o." autocomplete="organization" />
             </div>
           </div>
@@ -92,7 +89,7 @@ const defaultSubmit = INTERESTS.find((i) => i.id === defaultInterest)?.submit ??
                 {COURSES.map((c) => <option value={c.id}>{c.title}</option>)}
               </select>
             </div>
-            <div>
+            <div id="cf-people-wrap" hidden={defaultInterest !== 'skoleni-firma'}>
               <label for="cf-people">Počet lidí</label>
               <input id="cf-people" name="people" type="number" min="1" max="200" inputmode="numeric" placeholder="např. 8" />
             </div>
@@ -149,8 +146,10 @@ const defaultSubmit = INTERESTS.find((i) => i.id === defaultInterest)?.submit ??
   const isTraining = (v: string) => v === 'skoleni-firma' || v === 'otevreny-termin';
   const submitText = () => INTERESTS.find((i) => i.id === interestSelect.value)?.submit ?? 'Odeslat';
 
+  const peopleWrap = $('cf-people-wrap');
   function syncInterest() {
     trainingRow.hidden = !isTraining(interestSelect.value);
+    peopleWrap.hidden = interestSelect.value !== 'skoleni-firma';
     submitLabel.textContent = submitText();
   }
   interestSelect.addEventListener('change', syncInterest);
@@ -234,7 +233,7 @@ const defaultSubmit = INTERESTS.find((i) => i.id === defaultInterest)?.submit ??
     if (isTraining(interestSelect.value)) {
       const course = COURSES.find((c) => c.id === courseSelect.value)?.title ?? 'neurčeno';
       lines.push(`Kurz: ${course}`);
-      if (peopleInput.value) lines.push(`Počet lidí: ${peopleInput.value}`);
+      if (peopleInput.value && !peopleWrap.hidden) lines.push(`Počet lidí: ${peopleInput.value}`);
     }
     if (companyInput.value.trim()) lines.push(`Firma: ${companyInput.value.trim()}`);
     if (phoneInput.value.trim()) lines.push(`Telefon: ${phoneInput.value.trim()}`);

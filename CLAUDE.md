@@ -21,6 +21,12 @@ ne jako framework island.
 
 ## Pozicování (jak mluvit o produktu)
 
+> **Titulka je krátká a vede k jedné akci (vybrat kurz → přihlásit se):**
+> Hero → Courses → Terms → About (lektor) → FAQ (jen školení) →
+> AssistantTeaser (#ai-asistent, odkaz na /ai-pro-firmy) → Contact. Nové
+> sekce na titulku přidávat jen se zadáním. Vysvětlující obsah patří na
+> `/ai-pro-firmy`.
+>
 > **Od 2026-12 (přestavba na školení):** hlavní nabídka titulky je **školení
 > AI agentů**. Diagnostika a implementace AI asistenta zůstávají, ale jako
 > navazující cesta v bloku `#ai-asistent` a v plném rozsahu na podstránce
@@ -34,7 +40,7 @@ nebo firma, která má licence na Copilot/ChatGPT a lidé je neumí používat.
 Hledá pravdu, ne slevu. Web se čte hlavně po osobním doporučení (1:1), ne ze
 studeného trafficu. Je to legitimizace („není to amatér"), ne lead-gen trychtýř.
 
-- **Titulka = školení AI agentů.** H1: *„Váš tým už má AI agenty. Naučím ho
+- **Titulka = školení AI agentů.** H1: *„AI agenty už máte. Naučím vás
   s nimi pracovat."* Katalog kurzů je v `src/data/courses.ts`, otevřené
   termíny v `src/data/terms.ts`, citace účastníků v `src/data/testimonials.ts`.
   Ceny, termíny ani citace se nevymýšlejí: chybějící cena = „Cena na dotaz",
@@ -43,7 +49,7 @@ studeného trafficu. Je to legitimizace („není to amatér"), ne lead-gen tryc
 - **Diagnostická kompetence zůstává jádrem důvěryhodnosti.** Postavit systém
   umí spousta lidí. Vzácné je vědět, co postavit a co ne. Klíčová věta
   *„Neplatíte za AI. Platíte za to, že vím, kde ji použít a kde ne."* žije
-  v `AssistantIntro` (hlavička bloku `#ai-asistent` a h1 podstránky).
+  na titulce v `AssistantTeaser` a na podstránce v `AssistantIntro`.
 - **Nabídka má hierarchii:**
   1. **Školení AI agentů**: hlavní nabídka, katalog 6 kurzů (`Courses`).
      Primárně **pro jednotlivce na otevřených termínech: kurzy na 1–3 h
@@ -145,7 +151,7 @@ studeného trafficu. Je to legitimizace („není to amatér"), ne lead-gen tryc
 ```
 src/
 ├── pages/
-│   ├── index.astro            # titulka: školení → #ai-asistent → lektor → FAQ → kontakt
+│   ├── index.astro            # titulka: hero → kurzy → termíny → lektor → FAQ → teaser pro firmy → kontakt
 │   └── ai-pro-firmy.astro     # celý obsah o diagnostice a AI asistentovi (dřívější titulka)
 ├── layouts/
 │   └── Layout.astro           # <html lang="cs">, head, OG/Twitter, JSON-LD (@graph), dark-mode init
@@ -157,14 +163,15 @@ src/
 │   └── schema.ts              # schema.org Person / Course / Service
 ├── components/
 │   ├── Nav.astro               # prop home; + <script> scroll/mobile menu/theme toggle
-│   ├── Hero.astro              # školení: H1 + karta „Co se lidi naučí"
+│   ├── Hero.astro              # školení: H1 + karta „Co se naučíte"
 │   ├── Crossroads.astro        # rozcestník 3 karet (školení / diagnostika / asistent)
 │   ├── Objections.astro        # „Nástroj máte. Chybí návod…" + 4 námitky
 │   ├── Courses.astro           # #skoleni, katalog + <script> filtr (aria-pressed)
 │   ├── TrainingPaths.astro     # pro firmy / pro jednotlivce
 │   ├── Terms.astro             # #terminy + <script> odběr „Hlídat termíny"
 │   ├── TrainingProcess.astro   # 4 kroky školení
-│   ├── AssistantIntro.astro    # #ai-asistent předěl (variant home = h2, page = h1); klíčová věta
+│   ├── AssistantTeaser.astro   # #ai-asistent na titulce: kompaktní karta s cenami + odkaz na /ai-pro-firmy
+│   ├── AssistantIntro.astro    # hlavička /ai-pro-firmy (variant page = h1); klíčová věta
 │   ├── Process.astro           # 3 kroky podél jednotné časové osy
 │   ├── Services.astro          # + <script> taby; Diagnostika → Implementace
 │   ├── Pricing.astro
@@ -179,6 +186,9 @@ src/
 │   ├── Footer.astro            # prop home
 │   ├── StickyCTA.astro         # props label/href + <script> scroll listener
 │   ├── Icon.astro              # inline SVG ikony (check, arrow, external, …)
+│   │   # momentálně nepoužité (z titulky vyřazené při zkrácení, 2026-12):
+│   ├── Crossroads.astro, Objections.astro, TrainingPaths.astro,
+│   ├── TrainingProcess.astro, AssistantMore.astro, Projects.astro
 │   │   # jen na /ai-pro-firmy:
 │   ├── NoBS.astro, CTAStrip.astro, DayWith.astro, Cases.astro,
 │   ├── Calculator.astro, FitCheck.astro (id="rychly-test"),
@@ -211,7 +221,7 @@ grep -i "15 000" dist/index.html && echo "OK: cena implementace v HTML"
 grep -i "40 000" dist/index.html && echo "OK: cena diagnostiky v HTML"
 grep -i "Neplatíte za AI" dist/index.html && echo "OK: klíčová věta v HTML"
 grep -i "<h1" dist/index.html && echo "OK: h1 v HTML"
-grep -i "Váš tým už má AI agenty" dist/index.html && echo "OK: H1 školení v HTML"
+grep -i "AI agenty už máte" dist/index.html && echo "OK: H1 školení v HTML"
 grep -i "AI agenti v praxi" dist/index.html && echo "OK: katalog kurzů v HTML"
 grep -i "application/ld+json" dist/index.html && echo "OK: JSON-LD"
 grep -i "40 000" dist/ai-pro-firmy/index.html && echo "OK: podstránka postavená"

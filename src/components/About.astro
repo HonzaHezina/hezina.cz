@@ -2,6 +2,7 @@
 // Lektor. Profesní historie je faktický základ důvěryhodnosti, kanonický zdroj
 // je Honzův LinkedIn/CV (viz CLAUDE.md, sekce Pozicování).
 import { TESTIMONIALS } from '../data/testimonials';
+import { SITE } from '../data/site';
 ---
 
 <section class="section section--soft" id="lektor">
@@ -16,43 +17,35 @@ import { TESTIMONIALS } from '../data/testimonials';
         <p class="about__quote" style="margin-top: 18px">
           Agenty neučím z prezentací. Stavím je a provozuju pro sebe i pro klienty.
         </p>
-        <div class="about__body">
-          <p>
-            Jsem Jan Hezina. Přes 20 let pracuju v podnikových systémech, v energetice, státní správě i bankách:
-            E.ON, RWE, SZIF, Ministerstvo zemědělství, Komerční banka, T-Systems. Vždycky v roli, kde se rozhoduje
-            o architektuře, ne kde se plní zadání. Business architekt, ředitel IT, vedoucí projektové kanceláře.
-          </p>
-          <p>
-            Školím dospělé od roku 2001. Začínal jsem v bance, kde se lidé báli i Excelu. Proto vím, že dobré
-            školení nestojí na nástroji, ale na tom, jestli si lidé odnesou něco, co druhý den opravdu použijí.
-          </p>
-          <p>
-            A když se po školení ukáže, že firma potřebuje víc, umím přečíst systém a najít, kde se to reálně láme.
-            Pokud automatizace nedává smysl, řeknu to rovnou. Žádný vendor lock-in: vaše data, váš systém, vaše
-            pravidla.
-          </p>
-        </div>
+        <p class="about__body">
+          Jsem Jan Hezina. Přes 20 let pracuju v podnikových systémech (E.ON, RWE, SZIF, Ministerstvo zemědělství,
+          Komerční banka, T-Systems) a dospělé školím od roku 2001. Na kurzu proto neukazuju slajdy, ale to, co mi
+          v provozu opravdu funguje.
+        </p>
 
         <div class="about__creds">
           <div class="about__cred">
             <strong>20+&nbsp;let</strong>
-            <span>v podnikových systémech: ERP, CRM, DMS, BPM</span>
+            <span>v podnikových systémech</span>
           </div>
           <div class="about__cred">
             <strong>Od&nbsp;2001</strong>
-            <span>školím dospělé, od bankovních aplikací po AI agenty</span>
+            <span>školím dospělé</span>
           </div>
           <div class="about__cred">
             <strong>6&nbsp;organizací</strong>
             <span>energetika, státní správa, banky</span>
           </div>
-          <div class="about__cred">
-            <strong>Business Central</strong>
-            <span>aktuální migrace u velké korporátní skupiny</span>
-          </div>
         </div>
 
         <p class="about__certs">TOGAF 9.1 Foundation · ITIL 2011 Foundation · ICAgile / Scrum · Business analýza</p>
+
+        <p class="about__projects">
+          Další projekty:{' '}
+          <a href={SITE.janagi} target="_blank" rel="noopener">janAGI</a>, otevřený framework pro AI agenty, na kterém
+          stavím asistenty pro klienty.{' '}
+          <a href={SITE.bohemi} target="_blank" rel="noopener">BoHeMi</a>, fitness studio na Vinohradech.
+        </p>
       </div>
     </div>
 

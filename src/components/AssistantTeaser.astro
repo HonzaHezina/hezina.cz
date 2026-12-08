@@ -1,0 +1,37 @@
+---
+// Kompaktní upoutávka na diagnostiku a AI asistenta na titulce. Plný obsah
+// (postup, ceny, živá ukázka, kalkulačka, kvíz…) je na /ai-pro-firmy.
+// Klíčová věta „Neplatíte za AI…" musí zůstat v HTML titulky (verifikace v CLAUDE.md).
+import Icon from './Icon.astro';
+---
+
+<section class="section section--tight" id="ai-asistent">
+  <div class="container">
+    <div class="teaser">
+      <div class="teaser__copy">
+        <span class="teaser__kicker mono">Pro firmy</span>
+        <h2 class="teaser__title">Chcete AI, která ve firmě běží natrvalo?</h2>
+        <p class="teaser__lead">
+          Nejdřív zjistím, kde vás to reálně brzdí a jestli je AI odpověď. Pak, pokud to dává smysl, postavím AI
+          asistenta na míru, napojeného na e-maily, dokumenty a zakázky.
+        </p>
+        <p class="teaser__keyline">„Neplatíte za AI. Platíte za to, že vím, kde ji použít a kde ne.“</p>
+      </div>
+      <div class="teaser__side">
+        <dl class="teaser__prices">
+          <div>
+            <dt>Diagnostika</dt>
+            <dd>40 000 Kč <span>· cca týden</span></dd>
+          </div>
+          <div>
+            <dt>AI asistent na míru</dt>
+            <dd>od 50 000 Kč <span>+ 15 000 Kč/měs.</span></dd>
+          </div>
+        </dl>
+        <a href="/ai-pro-firmy" class="btn btn--light btn--lg">
+          Jak to funguje <Icon name="arrow" size={16} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
