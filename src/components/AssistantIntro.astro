@@ -1,0 +1,40 @@
+---
+// Předěl mezi školením a navazující nabídkou (diagnostika → implementace → provoz).
+// Na titulce je to h2 bloku #ai-asistent, na /ai-pro-firmy h1 stránky.
+import Icon from './Icon.astro';
+import { contactHref } from '../data/site';
+
+interface Props {
+  /** 'home' = mezititulek na titulce, 'page' = hlavička podstránky (h1). */
+  variant?: 'home' | 'page';
+}
+const { variant = 'home' } = Astro.props;
+const Heading = variant === 'page' ? 'h1' : 'h2';
+---
+
+<section class={'chapter' + (variant === 'page' ? ' chapter--page' : '')} id={variant === 'home' ? 'ai-asistent' : 'top'}>
+  <div class="container chapter__inner">
+    <div>
+      <span class="chapter__kicker mono">{variant === 'home' ? 'AI asistent pro firmu' : 'Diagnostika a AI asistent'}</span>
+      <Heading class="chapter__title">
+        {variant === 'home' ? 'Po školení: AI, která ve firmě běží natrvalo.' : '20 let čtu firemní systémy. Řeknu vám, kde se to láme.'}
+      </Heading>
+      <p class="chapter__lead">
+        Většina firem automatizuje špatné místo. Nejdřív zjistíme, kde vás to reálně brzdí a jestli je AI odpověď,
+        nebo ne. Pak, pokud to dává smysl, postavím systém na míru: vlastního Jarvise pro vaši firmu, napojeného na
+        e-maily, dokumenty a zakázky.
+      </p>
+      <ul class="chapter__meta">
+        <li><Icon name="check" size={15} /> Diagnostika za ~1 týden</li>
+        <li><Icon name="check" size={15} /> Vaše data zůstávají vaše</li>
+        <li><Icon name="check" size={15} /> Přesně víte, co AI udělala a proč</li>
+      </ul>
+    </div>
+    <div class="chapter__side">
+      <p class="chapter__keyline">„Neplatíte za AI. Platíte za to, že vím, kde ji použít a kde ne.“</p>
+      <a href={contactHref('diagnostika')} class="btn btn--light btn--lg">
+        Objednat diagnostiku <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>

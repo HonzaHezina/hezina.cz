@@ -1,0 +1,56 @@
+---
+// Rozcestník hned pod Hero: celá nabídka na jeden pohled. Školení je hlavní,
+// diagnostika a asistent jsou navazující cesta (detail v bloku #ai-asistent).
+import Icon from './Icon.astro';
+import { COURSES } from '../data/courses';
+
+const CARDS = [
+  {
+    tag: 'Hlavní nabídka',
+    title: 'Školení AI agentů',
+    body: 'Pro týmy, které AI nástroje už mají a chtějí s nimi pracovat dobře.',
+    meta: `${COURSES.length} kurzů · 3 hodiny až 1 den`,
+    href: '#skoleni',
+    cta: 'Katalog školení',
+    featured: true,
+  },
+  {
+    tag: 'Když nevíte, kde začít',
+    title: 'Diagnostika: kde AI dává smysl',
+    body: 'Zjistím, kde vás to reálně brzdí, co automatizovat a co ne. Výstup je dokument.',
+    meta: '40 000 Kč · cca týden',
+    href: '#ai-asistent',
+    cta: 'Jak diagnostika probíhá',
+  },
+  {
+    tag: 'Když to dává smysl',
+    title: 'AI asistent na míru',
+    body: 'Napojený na vaše e-maily, dokumenty a zakázky. Běží ve firmě natrvalo.',
+    meta: 'od 50 000 Kč + 15 000 Kč/měs.',
+    href: '#ai-asistent',
+    cta: 'Co asistent umí',
+  },
+];
+---
+
+<section class="crossroads" aria-label="Přehled nabídky">
+  <div class="container">
+    <ul class="crossroads__grid">
+      {
+        CARDS.map((c) => (
+          <li>
+            <a href={c.href} class={'xcard' + (c.featured ? ' xcard--featured' : '')}>
+              <span class="xcard__tag mono">{c.tag}</span>
+              <span class="xcard__title">{c.title}</span>
+              <span class="xcard__body">{c.body}</span>
+              <span class="xcard__meta mono">{c.meta}</span>
+              <span class="xcard__cta">
+                {c.cta} <Icon name="arrow" size={15} class="xcard__arrow" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

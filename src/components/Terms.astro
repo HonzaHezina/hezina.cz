@@ -1,0 +1,132 @@
+---
+import Icon from './Icon.astro';
+import { COURSES, formatPrice } from '../data/courses';
+import { TERMS } from '../data/terms';
+
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = TERMS.filter((t) => t.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+const courseTitle = (id: string) => COURSES.find((c) => c.id === id)?.title ?? id;
+const fmtDate = (iso: string) =>
+  new Intl.DateTimeFormat('cs-CZ', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }).format(
+    new Date(iso + 'T12:00:00'),
+  );
+const seats = (n: number) => (n === 0 ? 'Obsazeno' : n === 1 ? 'Volné 1 místo' : n < 5 ? `Volná ${n} místa` : `Volných ${n} míst`);
+---
+
+<section class="section" id="terminy">
+  <div class="container">
+    <div class="split-head">
+      <div>
+        <span class="eyebrow">Otevřené termíny</span>
+        <h2>Pro jednotlivce: přijďte na otevřený termín.</h2>
+      </div>
+      <p>Malá skupina z různých firem. Každý si přinese vlastní úkol a odejde s agentem, který ho řeší.</p>
+    </div>
+
+    {
+      upcoming.length > 0 ? (
+        <ul class="terms">
+          {upcoming.map((t) => (
+            <li class="term">
+              <div class="term__date">
+                <time datetime={t.date}>{fmtDate(t.date)}</time>
+              </div>
+              <div class="term__body">
+                <h3 class="term__title">{courseTitle(t.courseId)}</h3>
+                <p class="term__meta">
+                  <span>
+                    <Icon name="pin" size={14} /> {t.place}
+                  </span>
+                  <span>
+                    <Icon name="clock" size={14} /> {t.time}
+                  </span>
+                </p>
+              </div>
+              <div class="term__side">
+                <span class="term__seats mono">{seats(t.seatsLeft)}</span>
+                <strong class="term__price">{formatPrice(t.price)}</strong>
+              </div>
+              {t.seatsLeft > 0 ? (
+                <a href={t.signupUrl} class="btn btn--blue term__cta" target="_blank" rel="noopener">
+                  Přihlásit se <Icon name="external" size={15} />
+                </a>
+              ) : (
+                <span class="btn btn--ghost term__cta" aria-disabled="true">
+                  Obsazeno
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="terms-empty">
+          <p class="terms-empty__title">Nové termíny připravuji.</p>
+          <p class="terms-empty__body">
+            Nechte mi e-mail a dám vám vědět, jakmile vypíšu další. Nic jiného vám posílat nebudu.
+          </p>
+        </div>
+      )
+    }
+
+    <form class="watch" id="watch-form" novalidate>
+      <label for="watch-email" class="watch__label">Hlídat termíny</label>
+      <div class="watch__row">
+        <input id="watch-email" name="email" type="email" placeholder="vy@firma.cz" autocomplete="email" required />
+        <input
+          type="text"
+          name="website"
+          class="hp"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          id="watch-website"
+        />
+        <button type="submit" class="btn btn--ghost" id="watch-submit">Dejte mi vědět</button>
+      </div>
+      <p class="watch__status" id="watch-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { SITE } from '../data/site';
+
+  const form = document.getElementById('watch-form') as HTMLFormElement;
+  const email = document.getElementById('watch-email') as HTMLInputElement;
+  const website = document.getElementById('watch-website') as HTMLInputElement;
+  const submit = document.getElementById('watch-submit') as HTMLButtonElement;
+  const status = document.getElementById('watch-status') as HTMLElement;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.classList.remove('is-error');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      status.textContent = 'Tohle nevypadá jako e-mail.';
+      status.classList.add('is-error');
+      email.focus();
+      return;
+    }
+    if (website.value) return; // honeypot
+    submit.disabled = true;
+    status.textContent = 'Odesílám…';
+    try {
+      // Stejný webhook jako kontaktní formulář, jen jiný typ zájmu.
+      const fd = new FormData();
+      fd.append('site_id', 'hezina');
+      fd.append('name', 'Odběr termínů');
+      fd.append('email', email.value.trim());
+      fd.append('interest', 'hlidat-terminy');
+      fd.append('message', 'Hlídat termíny: pošlete mi e-mail, až vypíšete nový otevřený termín školení.');
+      fd.append('website', '');
+      const res = await fetch(SITE.contactEndpoint, { method: 'POST', body: fd });
+      if (!res.ok) throw new Error('bad response');
+      form.reset();
+      status.textContent = 'Hotovo. Ozvu se, jakmile vypíšu nový termín.';
+    } catch {
+      status.textContent = `Nepovedlo se. Napište mi prosím na ${SITE.email}.`;
+      status.classList.add('is-error');
+    } finally {
+      submit.disabled = false;
+    }
+  });
+</script>

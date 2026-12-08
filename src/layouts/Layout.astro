@@ -4,15 +4,20 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** schema.org objekty; vykreslí se jako jeden JSON-LD @graph. */
+  jsonLd?: Record<string, unknown>[];
 }
 
 const {
-  title = 'Jan Hezina — diagnostika a AI pro firmu',
-  description = '20+ let čtu firemní systémy. Nejdřív zjistím, kde vás to reálně brzdí — a jestli je AI odpověď, nebo ne. Pak, pokud to dává smysl, postavím systém, který to řeší.',
+  title = 'Školení AI agentů a AI asistenti pro firmy | Jan Hezina',
+  description = 'Praktická školení AI agentů pro firmy a týmy na vašich vlastních úkolech. A pro firmy, které chtějí víc: diagnostika a AI asistent na míru.',
+  jsonLd = [],
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// TODO(Honza): nový OG obrázek se školením (1200×630). Stávající je z doby diagnostiky.
 const ogImageURL = new URL('/og-image.png', Astro.site);
+const graph = jsonLd.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd }) : null;
 ---
 
 <!doctype html>
@@ -29,7 +34,11 @@ const ogImageURL = new URL('/og-image.png', Astro.site);
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Jan Hezina" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4ed8'/%3E%3Ctext x='16' y='22' font-family='Geist,Inter,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3EJ%3C/text%3E%3C/svg%3E"
@@ -41,6 +50,8 @@ const ogImageURL = new URL('/og-image.png', Astro.site);
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+
+    {graph && <script type="application/ld+json" set:html={graph} />}
 
     <script is:inline>
       // Dark mode init — read before paint to avoid flash
@@ -55,6 +66,7 @@ const ogImageURL = new URL('/og-image.png', Astro.site);
     </script>
   </head>
   <body>
+    <a href="#main" class="skip-link">Přeskočit na obsah</a>
     <slot />
   </body>
 </html>

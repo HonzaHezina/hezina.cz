@@ -1,20 +1,24 @@
 ---
+import { contactHref } from '../data/site';
+
+// Školení se od přestavby (2026-12) nabízí v katalogu (Courses.astro), tady
+// zůstává navazující cesta: diagnostika → implementace.
 const SERVICES = [
   {
     id: 'diagnostika',
     tag: 'Hlavní služba',
     title: 'Provozní diagnostika',
-    lead: 'Než cokoli stavím, zjistím, kde vás to reálně brzdí. Ne kde si myslíte, že se to láme — kde se to láme doopravdy. Výstup je dokument, ne prodejní schůzka.',
+    lead: 'Než cokoli stavím, zjistím, kde vás to reálně brzdí. Ne kde si myslíte, že se to láme, ale kde se to láme doopravdy. Výstup je dokument, ne prodejní schůzka.',
     bullets: [
       'Co automatizovat a co ne',
       'Co se u vás rozbije dřív, než se dostanete k AI',
-      'Návrh prvního kroku — i bez mé další účasti',
+      'Návrh prvního kroku, i bez mé další účasti',
       'Cena je odečitatelná od implementace, pokud budeme pokračovat',
     ],
     price: '40 000 Kč',
     priceNote: 'jednorázově · ~1 týden',
     cta: 'Objednat diagnostiku →',
-    href: '#kontakt',
+    href: contactHref('diagnostika'),
   },
   {
     id: 'implementace',
@@ -32,34 +36,15 @@ const SERVICES = [
     cta: 'Vidět cenu →',
     href: '#cena',
   },
-  {
-    id: 'skoleni',
-    tag: 'Pro celý tým',
-    title: 'Školení AI pro firmy',
-    lead: 'Praktický kurz, jak AI reálně používat ve firmě. Žádné teoretické přednášky — píšeme prompty na vašich případech, řešíme vaše problémy. Školím dospělé od roku 2001 — začínal jsem v bance, kde se lidé báli i Excelu.',
-    bullets: [
-      'Půldenní nebo celodenní workshop',
-      'Až 12 lidí v jedné skupině',
-      'Vlastní firemní příklady, ne hraní si',
-      'U vás v kanceláři nebo online',
-    ],
-    price: '18 000 Kč',
-    priceNote: 'půlden / skupina',
-    cta: 'Domluvit termín →',
-    href: '#kontakt',
-  },
 ];
 ---
 
 <section class="section" id="sluzby">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow"><span class="dot"></span>Co nabízím</span>
-      <h2>Nejdřív diagnostika.<br />Pak, pokud dává smysl, systém.</h2>
-      <p>
-        Diagnostika je vstupní bod — zjistí, jestli implementace vůbec dává smysl. Školení je samostatná volba,
-        pokud chcete tým naučit AI používat bez nasazování systému.
-      </p>
+      <span class="eyebrow"><span class="dot"></span>Diagnostika a implementace</span>
+      <h2>Nejdřív diagnostika. Pak, pokud dává smysl, systém.</h2>
+      <p>Diagnostika je vstupní bod. Zjistí, jestli implementace vůbec dává smysl.</p>
     </div>
 
     <div class="svc">
@@ -102,7 +87,7 @@ const SERVICES = [
                   {s.cta}
                 </a>
                 <p class="svc__price-foot">
-                  Nevíte, co si vybrat? <a href="#kontakt">Napište mi</a> — poradím.
+                  Nevíte, co si vybrat? <a href="#kontakt">Napište mi</a>, poradím.
                 </p>
               </div>
             </div>

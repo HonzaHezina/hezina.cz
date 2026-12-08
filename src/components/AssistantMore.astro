@@ -1,0 +1,40 @@
+---
+// Odkazy na interaktivní bloky, které se z titulky přestěhovaly na /ai-pro-firmy.
+import Icon from './Icon.astro';
+
+const LINKS = [
+  { href: '/ai-pro-firmy#den', title: 'Den s Jarvisem', body: 'Jeden běžný den s AI po ruce, hodinu po hodině.' },
+  { href: '/ai-pro-firmy#reference', title: 'Modelové scénáře', body: 'Výrobní firma, účetní kancelář, stavební firma.' },
+  { href: '/ai-pro-firmy#kalkulacka', title: 'Kalkulačka úspor', body: 'Kolik hodin a peněz vám AI reálně vrátí.' },
+  { href: '/ai-pro-firmy#rychly-test', title: 'Rychlý test', body: '5 otázek a doporučení, jestli začít, nebo počkat.' },
+  { href: '/ai-pro-firmy#kde-se-lame', title: 'Kde se to láme', body: 'Tři vzorce, které se v diagnostikách opakují.' },
+  { href: '/ai-pro-firmy#pro-koho', title: 'Pro koho to je a není', body: 'Kdy spolupráce nedává smysl.' },
+];
+---
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="more">
+      <div class="more__head">
+        <h2 class="more__title">Chcete vědět víc, než se ozvete?</h2>
+        <a href="/ai-pro-firmy" class="btn btn--ghost">
+          Všechno o AI asistentovi <span class="arrow">→</span>
+        </a>
+      </div>
+      <ul class="more__grid">
+        {
+          LINKS.map((l) => (
+            <li>
+              <a href={l.href} class="more__link">
+                <span class="more__link-title">
+                  {l.title} <Icon name="arrow" size={15} />
+                </span>
+                <span class="more__link-body">{l.body}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

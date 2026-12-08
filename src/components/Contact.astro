@@ -1,88 +1,118 @@
 ---
+// Jeden formulář pro všechno. Odesílání beze změny: POST FormData na n8n webhook
+// (CLAUDE.md, pravidlo 6). Nová pole jdou jako samostatné položky A ZÁROVEŇ se
+// vypíšou do `message`. Kdyby je n8n workflow neznalo, v e-mailu nic nechybí.
+//
+// Předvyplnění: odkazy `?zajem=<id>&kurz=<id>#kontakt` (viz contactHref v data/site.ts).
+// Na stejné stránce je skript zachytí bez přenačtení, jinak se přečtou z URL po načtení.
+import Icon from './Icon.astro';
+import { COURSES } from '../data/courses';
+import { INTERESTS, SITE, type InterestId } from '../data/site';
+
+interface Props {
+  defaultInterest?: InterestId;
+}
+const { defaultInterest = 'skoleni-firma' } = Astro.props;
+const isTraining = defaultInterest === 'skoleni-firma' || defaultInterest === 'otevreny-termin';
+const defaultSubmit = INTERESTS.find((i) => i.id === defaultInterest)?.submit ?? 'Odeslat';
 ---
 
 <section class="section" id="kontakt">
   <div class="container">
     <div class="contact">
       <div>
-        <span class="eyebrow" style="color: oklch(0.78 0.12 230)">
-          <span class="dot" style="background: oklch(0.78 0.12 230)"></span>
-          Kontakt
-        </span>
-        <h2 style="margin-top: 14px">Zavolejte mi nebo napište.</h2>
+        <span class="eyebrow">Kontakt</span>
+        <h2 style="margin-top: 14px">Napište, co potřebujete.</h2>
         <p>
-          Napište pár vět o tom, co řešíte, a domluvíme diagnostiku. Pokud AI nedává smysl, řeknu vám to rovnou — a
-          oba ušetříme čas. Žádný prodejní tlak.
+          Pár vět stačí. Ozvu se do 24 hodin a domluvíme krátký hovor. Pokud školení ani AI u vás nedává smysl,
+          řeknu vám to rovnou. Žádný prodejní tlak.
         </p>
 
         <div class="contact-card" style="margin-top: 32px">
-          <a class="contact-card__row" href="mailto:info@hezina.cz">
-            <span class="label">Email</span>
-            <span>info@hezina.cz</span>
-            <span class="arrow">→</span>
+          <a class="contact-card__row" href={`mailto:${SITE.email}`}>
+            <span class="label">E-mail</span>
+            <span>{SITE.email}</span>
+            <Icon name="arrow" size={15} class="arrow" />
           </a>
-          <a class="contact-card__row" href="tel:+420722109060">
+          <a class="contact-card__row" href={SITE.phoneHref}>
             <span class="label">Telefon</span>
-            <span>+420 722 10 90 60</span>
-            <span class="arrow">→</span>
+            <span>{SITE.phone}</span>
+            <Icon name="arrow" size={15} class="arrow" />
           </a>
-          <a class="contact-card__row" href="https://www.linkedin.com/in/jan-hezina/" target="_blank" rel="noopener">
+          <a class="contact-card__row" href={SITE.linkedin} target="_blank" rel="noopener">
             <span class="label">LinkedIn</span>
             <span>jan-hezina</span>
-            <span class="arrow">↗</span>
+            <Icon name="external" size={15} class="arrow" />
           </a>
         </div>
       </div>
 
       <div style="position: relative; z-index: 1">
-        <div class="cform" id="cform-success" style="display: none">
-          <div class="ok">
+        <div class="cform" id="cform-success" hidden>
+          <div class="ok" role="status" tabindex="-1" id="cform-success-msg">
             <strong style="display: block; margin-bottom: 6px">Děkuji, mám to.</strong>
             Ozvu se vám během dneška nebo nejpozději zítra dopoledne. Mezitím můžete v klidu zavřít okno.
           </div>
         </div>
 
         <form class="cform" id="cform" novalidate>
-          <div>
-            <label for="cf-name">Jméno</label>
-            <input id="cf-name" name="name" type="text" placeholder="Jan Novák" autocomplete="name" />
-            <div class="err" id="cf-name-err" style="display: none"></div>
+          <div class="cform__row">
+            <div>
+              <label for="cf-name">Jméno</label>
+              <input id="cf-name" name="name" type="text" placeholder="Jan Novák" autocomplete="name" required />
+              <div class="err" id="cf-name-err" hidden></div>
+            </div>
+            <div>
+              <label for="cf-company">Firma</label>
+              <input id="cf-company" name="company" type="text" placeholder="Firma s.r.o." autocomplete="organization" />
+            </div>
+          </div>
+          <div class="cform__row">
+            <div>
+              <label for="cf-email">E-mail</label>
+              <input id="cf-email" name="email" type="email" placeholder="vy@firma.cz" autocomplete="email" required />
+              <div class="err" id="cf-email-err" hidden></div>
+            </div>
+            <div>
+              <label for="cf-phone">Telefon <span class="opt">(nepovinné)</span></label>
+              <input id="cf-phone" name="phone" type="tel" placeholder="+420 …" autocomplete="tel" />
+            </div>
           </div>
           <div>
-            <label for="cf-email">Email</label>
-            <input id="cf-email" name="email" type="email" placeholder="vy@firma.cz" autocomplete="email" />
-            <div class="err" id="cf-email-err" style="display: none"></div>
+            <label for="cf-interest">Mám zájem o</label>
+            <select id="cf-interest" name="interest">
+              {INTERESTS.map((i) => <option value={i.id} selected={i.id === defaultInterest}>{i.label}</option>)}
+            </select>
+          </div>
+          <div class="cform__row" id="cf-training" hidden={!isTraining}>
+            <div>
+              <label for="cf-course">Kurz</label>
+              <select id="cf-course" name="course">
+                <option value="">Ještě nevím, poraďte</option>
+                {COURSES.map((c) => <option value={c.id}>{c.title}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="cf-people">Počet lidí</label>
+              <input id="cf-people" name="people" type="number" min="1" max="200" inputmode="numeric" placeholder="např. 8" />
+            </div>
           </div>
           <div>
-            <label for="cf-msg">Co byste chtěli ve firmě zrychlit?</label>
+            <label for="cf-msg">Co potřebujete?</label>
             <textarea
               id="cf-msg"
               name="msg"
               rows="3"
-              placeholder={'Pár vět stačí. Třeba: „Trávíme moc času hledáním v emailech a smlouvách."'}></textarea>
-            <div class="err" id="cf-msg-err" style="display: none"></div>
+              placeholder={'Pár vět stačí. Třeba: „Máme Copilot, ale nikdo ho pořádně nepoužívá.“'}></textarea>
+            <div class="err" id="cf-msg-err" hidden></div>
           </div>
-          <!-- honeypot — hidden from real users -->
-          <input
-            type="text"
-            name="website"
-            id="cf-website"
-            tabindex="-1"
-            autocomplete="off"
-            style="position: absolute; left: -9999px; opacity: 0; pointer-events: none"
-            aria-hidden="true"
-          />
+          <!-- honeypot, skrytý pro lidi -->
+          <input type="text" name="website" id="cf-website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn btn--blue btn--lg" style="width: 100%; margin-top: 8px" id="cform-submit">
-            <span id="cform-submit-label">Objednat diagnostiku<span class="arrow">→</span></span>
+            <span id="cform-submit-label">{defaultSubmit}</span><span class="arrow">→</span>
           </button>
-          <p
-            id="cform-error"
-            style="font-size: 13px; color: oklch(0.58 0.18 25); margin-top: 6px; text-align: center; display: none"
-          >
-          </p>
-          <p style="font-size: 12px; color: oklch(0.66 0.014 250); margin-top: 4px; text-align: center">
-            Odpovídám obvykle do 24 hodin.
-          </p>
+          <p id="cform-error" class="cform__error" role="alert" hidden></p>
+          <p class="cform__foot">Odpovídám obvykle do 24 hodin. Ceny jsou bez DPH.</p>
         </form>
       </div>
     </div>
@@ -90,58 +120,125 @@
 </section>
 
 <script>
-  const CONTACT_ENDPOINT = 'https://n8n.janagi.org/webhook/contact';
+  import { COURSES } from '../data/courses';
+  import { INTERESTS, SITE } from '../data/site';
 
-  const form = document.getElementById('cform') as HTMLFormElement;
-  const successEl = document.getElementById('cform-success') as HTMLElement;
-  const submitBtn = document.getElementById('cform-submit') as HTMLButtonElement;
-  const submitLabel = document.getElementById('cform-submit-label') as HTMLElement;
-  const errorEl = document.getElementById('cform-error') as HTMLElement;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-  const nameInput = document.getElementById('cf-name') as HTMLInputElement;
-  const emailInput = document.getElementById('cf-email') as HTMLInputElement;
-  const msgInput = document.getElementById('cf-msg') as HTMLTextAreaElement;
-  const websiteInput = document.getElementById('cf-website') as HTMLInputElement;
+  const form = $<HTMLFormElement>('cform');
+  const successEl = $('cform-success');
+  const submitBtn = $<HTMLButtonElement>('cform-submit');
+  const submitLabel = $('cform-submit-label');
+  const errorEl = $('cform-error');
 
-  const nameErr = document.getElementById('cf-name-err') as HTMLElement;
-  const emailErr = document.getElementById('cf-email-err') as HTMLElement;
-  const msgErr = document.getElementById('cf-msg-err') as HTMLElement;
+  const nameInput = $<HTMLInputElement>('cf-name');
+  const companyInput = $<HTMLInputElement>('cf-company');
+  const emailInput = $<HTMLInputElement>('cf-email');
+  const phoneInput = $<HTMLInputElement>('cf-phone');
+  const interestSelect = $<HTMLSelectElement>('cf-interest');
+  const trainingRow = $('cf-training');
+  const courseSelect = $<HTMLSelectElement>('cf-course');
+  const peopleInput = $<HTMLInputElement>('cf-people');
+  const msgInput = $<HTMLTextAreaElement>('cf-msg');
+  const websiteInput = $<HTMLInputElement>('cf-website');
 
-  function clearErr(el: HTMLElement) {
-    el.style.display = 'none';
-    el.textContent = '';
+  const nameErr = $('cf-name-err');
+  const emailErr = $('cf-email-err');
+  const msgErr = $('cf-msg-err');
+
+  const isTraining = (v: string) => v === 'skoleni-firma' || v === 'otevreny-termin';
+  const submitText = () => INTERESTS.find((i) => i.id === interestSelect.value)?.submit ?? 'Odeslat';
+
+  function syncInterest() {
+    trainingRow.hidden = !isTraining(interestSelect.value);
+    submitLabel.textContent = submitText();
   }
-  function setErr(el: HTMLElement, msg: string) {
-    el.style.display = '';
-    el.textContent = msg;
+  interestSelect.addEventListener('change', syncInterest);
+
+  /** Předvyplní formulář z `?zajem=…&kurz=…`. Vrací true, když něco nastavil. */
+  function prefill(params: URLSearchParams): boolean {
+    const zajem = params.get('zajem');
+    const kurz = params.get('kurz');
+    let changed = false;
+    if (zajem && INTERESTS.some((i) => i.id === zajem)) {
+      interestSelect.value = zajem;
+      changed = true;
+    }
+    if (kurz && COURSES.some((c) => c.id === kurz)) {
+      courseSelect.value = kurz;
+      if (!isTraining(interestSelect.value)) interestSelect.value = 'skoleni-firma';
+      changed = true;
+    }
+    syncInterest();
+    return changed;
   }
 
-  [nameInput, emailInput, msgInput].forEach((input, i) => {
-    input.addEventListener('input', () => clearErr([nameErr, emailErr, msgErr][i]));
+  prefill(new URLSearchParams(location.search));
+
+  // Odkazy na stejné stránce: předvyplnit bez přenačtení a doskočit na formulář.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="zajem="]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || url.hash !== '#kontakt') return;
+    e.preventDefault();
+    prefill(url.searchParams);
+    history.replaceState(null, '', url.search + url.hash);
+    document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' });
+    // Fokus až po doskrolování, ať se stránka necukne.
+    setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
   });
 
-  function validate() {
-    let ok = true;
-    clearErr(nameErr);
-    clearErr(emailErr);
-    clearErr(msgErr);
+  function setErr(el: HTMLElement, input: HTMLElement, msg: string) {
+    el.hidden = !msg;
+    el.textContent = msg;
+    input.setAttribute('aria-invalid', String(!!msg));
+    if (msg) {
+      el.id && input.setAttribute('aria-describedby', el.id);
+    } else {
+      input.removeAttribute('aria-describedby');
+    }
+  }
 
-    if (!nameInput.value.trim()) {
-      setErr(nameErr, 'Jak vám mám říkat?');
-      ok = false;
+  [
+    [nameInput, nameErr],
+    [emailInput, emailErr],
+    [msgInput, msgErr],
+  ].forEach(([input, err]) => input.addEventListener('input', () => setErr(err, input, '')));
+
+  function validate() {
+    let first: HTMLElement | null = null;
+    const fail = (err: HTMLElement, input: HTMLElement, msg: string) => {
+      setErr(err, input, msg);
+      first ??= input;
+    };
+    setErr(nameErr, nameInput, '');
+    setErr(emailErr, emailInput, '');
+    setErr(msgErr, msgInput, '');
+
+    if (!nameInput.value.trim()) fail(nameErr, nameInput, 'Jak vám mám říkat?');
+    if (!emailInput.value.trim()) fail(emailErr, emailInput, 'Bez e-mailu se vám neozvu.');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()))
+      fail(emailErr, emailInput, 'Tohle nevypadá jako e-mail.');
+    // U školení stačí vybraný kurz, jinak chci pár slov o tom, co řešíte.
+    const needsMsg = !(isTraining(interestSelect.value) && courseSelect.value);
+    if (needsMsg && !msgInput.value.trim()) fail(msgErr, msgInput, 'Napište pár slov o tom, co řešíte.');
+
+    (first as HTMLElement | null)?.focus();
+    return !first;
+  }
+
+  function composeMessage() {
+    const interest = INTERESTS.find((i) => i.id === interestSelect.value)?.label ?? interestSelect.value;
+    const lines = [`Zájem: ${interest}`];
+    if (isTraining(interestSelect.value)) {
+      const course = COURSES.find((c) => c.id === courseSelect.value)?.title ?? 'neurčeno';
+      lines.push(`Kurz: ${course}`);
+      if (peopleInput.value) lines.push(`Počet lidí: ${peopleInput.value}`);
     }
-    if (!emailInput.value.trim()) {
-      setErr(emailErr, 'Bez emailu se vám neozvu.');
-      ok = false;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value)) {
-      setErr(emailErr, 'Tohle nevypadá jako email.');
-      ok = false;
-    }
-    if (!msgInput.value.trim()) {
-      setErr(msgErr, 'Napište pár slov o tom, co řešíte.');
-      ok = false;
-    }
-    return ok;
+    if (companyInput.value.trim()) lines.push(`Firma: ${companyInput.value.trim()}`);
+    if (phoneInput.value.trim()) lines.push(`Telefon: ${phoneInput.value.trim()}`);
+    return lines.join('\n') + '\n\n' + (msgInput.value.trim() || '(bez zprávy)');
   }
 
   form.addEventListener('submit', async (e) => {
@@ -151,25 +248,33 @@
 
     submitBtn.disabled = true;
     submitLabel.textContent = 'Odesílám…';
-    errorEl.style.display = 'none';
+    errorEl.hidden = true;
 
     try {
       const fd = new FormData();
       fd.append('site_id', 'hezina');
-      fd.append('name', nameInput.value);
-      fd.append('email', emailInput.value);
-      fd.append('message', msgInput.value);
+      fd.append('name', nameInput.value.trim());
+      fd.append('email', emailInput.value.trim());
+      fd.append('message', composeMessage());
+      fd.append('company', companyInput.value.trim());
+      fd.append('phone', phoneInput.value.trim());
+      fd.append('interest', interestSelect.value);
+      if (isTraining(interestSelect.value)) {
+        fd.append('course', courseSelect.value);
+        fd.append('people', peopleInput.value);
+      }
       fd.append('website', websiteInput.value);
-      const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', body: fd });
+      const res = await fetch(SITE.contactEndpoint, { method: 'POST', body: fd });
       if (!res.ok) throw new Error('bad response');
-      form.style.display = 'none';
-      successEl.style.display = '';
+      form.hidden = true;
+      successEl.hidden = false;
+      document.getElementById('cform-success-msg')?.focus();
     } catch {
-      errorEl.textContent = 'Odeslání se nepovedlo. Zkuste to prosím znovu nebo napište přímo na info@hezina.cz';
-      errorEl.style.display = '';
+      errorEl.textContent = `Odeslání se nepovedlo. Zkuste to prosím znovu nebo napište přímo na ${SITE.email}.`;
+      errorEl.hidden = false;
     } finally {
       submitBtn.disabled = false;
-      submitLabel.innerHTML = 'Objednat diagnostiku<span class="arrow">→</span>';
+      submitLabel.textContent = submitText();
     }
   });
 </script>

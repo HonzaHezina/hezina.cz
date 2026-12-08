@@ -1,0 +1,43 @@
+---
+const ITEMS = [
+  {
+    q: 'Zkusili jsme to a nic moc.',
+    a: 'Obvykle nechyběl lepší nástroj, ale rozložený úkol a správný kontext. To se dá naučit.',
+  },
+  {
+    q: 'Každý to dělá po svém.',
+    a: 'Školení dá týmu společný postup: jak zadávat, jak výsledek ověřit a co agentovi nesvěřit.',
+  },
+  {
+    q: 'Bojíme se o data.',
+    a: 'Probereme, co do kterého nástroje smí a co ne, a nastavíme pravidla, která tým opravdu dodrží.',
+  },
+  {
+    q: 'Který agent je ten správný?',
+    a: 'Copilot, ChatGPT, Claude i otevřené agenty uvidíte vedle sebe na stejném úkolu. Vyberete podle toho, co uvidíte.',
+  },
+];
+---
+
+<section class="section" id="problem">
+  <div class="container">
+    <div class="split-head">
+      <h2>Nástroj máte. Chybí návod, jak s ním myslet.</h2>
+      <p>
+        Copilot nebo ChatGPT už ve firmě nejspíš máte. Bez společného postupu ho ale lidé používají jako
+        vyhledávač a po měsíci usoudí, že to nefunguje. Na tyhle čtyři věty narážím nejčastěji.
+      </p>
+    </div>
+
+    <ul class="objections">
+      {
+        ITEMS.map((it) => (
+          <li class="objection">
+            <p class="objection__q">„{it.q}“</p>
+            <p class="objection__a">{it.a}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

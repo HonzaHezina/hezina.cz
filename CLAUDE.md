@@ -7,8 +7,8 @@
 
 ## Co tohle repo je
 
-Osobní prezentační web **Jana Hezina** — AI konzultant pro malé a střední
-firmy (5–50 lidí). Stack: **Astro, output: static, žádný framework runtime**
+Osobní prezentační web **Jana Hezina**: lektor AI agentů pro firmy a týmy
+a AI konzultant pro malé a střední firmy (5–50 lidí). Stack: **Astro, output: static, žádný framework runtime**
 (žádný React/Vue/Svelte na produkci). Tailwind CSS v4 přes `@tailwindcss/vite`
 v `astro.config.mjs`, tokeny v `@theme` bloku v `src/styles/global.css` —
 **žádný `tailwind.config.js`**.
@@ -21,33 +21,44 @@ ne jako framework island.
 
 ## Pozicování (jak mluvit o produktu)
 
-Ke klientovi mluvíme klientskou řečí, ne technickým žargonem. Klient je
-majitel/manažer firmy 5–50 lidí, ne technik — a typicky je to člověk, který už
-jednou naletěl (levný chatbot, agentura, nadšený junior) a hledá pravdu, ne
-slevu. Web se čte hlavně po osobním doporučení (1:1), ne ze studeného
-trafficu — je to legitimizace ("není to amatér"), ne lead-gen trychtýř.
+> **Od 2026-12 (přestavba na školení):** hlavní nabídka titulky je **školení
+> AI agentů**. Diagnostika a implementace AI asistenta zůstávají, ale jako
+> navazující cesta v bloku `#ai-asistent` a v plném rozsahu na podstránce
+> `/ai-pro-firmy`. Zadání a schválený plán: Honzův brief „Přestavět titulku
+> hezina.cz: školení AI agentů jako hlavní nabídka" (2026-12-08).
 
-- **Hlavní kompetence je diagnostika, ne stavění AI asistentů.** Postavit
-  systém umí spousta lidí — vzácné je vědět, co postavit a co ne. Klíčová
-  věta, která se na webu musí objevit prominentně (dnes v `Hero`): *„Neplatíte
-  za AI. Platíte za to, že vím, kde ji použít a kde ne."*
-- **Nabídka (`Services`) má hierarchii, ne tři rovnocenné položky:**
-  1. **Provozní diagnostika** — 40 000 Kč jednorázově, ~1 týden. Vstupní bod,
-     vizuálně dominantní (první/aktivní tab). Výstup je dokument — co
-     automatizovat, co ne, co se rozbije dřív, než se dostane k AI. Cena je
-     odečitatelná od implementace, pokud spolupráce pokračuje.
-  2. **Implementace AI asistenta** — 50 000 Kč jednorázové nastavení +
+Ke klientovi mluvíme klientskou řečí, ne technickým žargonem. Klient je
+majitel/manažer firmy 5–50 lidí nebo vedoucí týmu, ne technik. Typicky je to
+člověk, který už jednou naletěl (levný chatbot, agentura, nadšený junior),
+nebo firma, která má licence na Copilot/ChatGPT a lidé je neumí používat.
+Hledá pravdu, ne slevu. Web se čte hlavně po osobním doporučení (1:1), ne ze
+studeného trafficu. Je to legitimizace („není to amatér"), ne lead-gen trychtýř.
+
+- **Titulka = školení AI agentů.** H1: *„Váš tým už má AI agenty. Naučím ho
+  s nimi pracovat."* Katalog kurzů je v `src/data/courses.ts`, otevřené
+  termíny v `src/data/terms.ts`, citace účastníků v `src/data/testimonials.ts`.
+  Ceny, termíny ani citace se nevymýšlejí: chybějící cena = „Cena na dotaz",
+  prázdné termíny = „Nové termíny připravuji" + odběr, prázdné citace = blok
+  se nevykreslí.
+- **Diagnostická kompetence zůstává jádrem důvěryhodnosti.** Postavit systém
+  umí spousta lidí. Vzácné je vědět, co postavit a co ne. Klíčová věta
+  *„Neplatíte za AI. Platíte za to, že vím, kde ji použít a kde ne."* žije
+  v `AssistantIntro` (hlavička bloku `#ai-asistent` a h1 podstránky).
+- **Nabídka má hierarchii:**
+  1. **Školení AI agentů**: hlavní nabídka, katalog 6 kurzů (`Courses`).
+     Známá cena: „AI v každodenní práci týmu" 18 000 Kč / skupina do 12 lidí.
+     Ostatní ceny doplní Honza.
+  2. **Provozní diagnostika**: 40 000 Kč jednorázově, ~1 týden. Vstupní bod
+     navazující cesty. Výstup je dokument (co automatizovat, co ne, co se
+     rozbije dřív, než se dostane k AI). Cena je odečitatelná od
+     implementace, pokud spolupráce pokračuje.
+  3. **Implementace AI asistenta**: 50 000 Kč jednorázové nastavení +
      15 000 Kč měsíčně (provoz, rozvoj, podpora). Navazující krok po
-     diagnostice, ne samostatný vstupní produkt. Bez skrytých poplatků, bez
-     účtování za dotaz/uživatele.
-  3. **Školení AI pro firmy** — 18 000 Kč, samostatná volba nezávislá na
-     diagnostice.
-  Když se ceny zmiňují, zmiňují se přesně takhle — a všechny tři existují
-  současně, žádná se nenahrazuje "AI auditem" ani podobnou položkou.
+     diagnostice. Bez skrytých poplatků, bez účtování za dotaz/uživatele.
+  Když se ceny zmiňují, zmiňují se přesně takhle.
 - **Metafora Jarvis je podřízená diagnostice, ne headline.** Popisuje, co se
-  staví *poté*, co diagnostika potvrdí, že to dává smysl (viz `DayWith` —
-  sekce žije až za `Services`/`Process`, ne jako hook hned po Hero). V H1/hero
-  se nepoužívá jako první věc, kterou návštěvník vidí.
+  staví *poté*, co diagnostika potvrdí, že to dává smysl (`DayWith`,
+  `JarvisDemo`), jen v bloku `#ai-asistent` a na `/ai-pro-firmy`.
 - **Jednotná časová osa — používat všude konzistentně, nevymýšlet jiná
   čísla:** diagnostika ~1 týden → první funkční verze asistenta 2–4 týdny od
   podpisu → plný efekt (AI zná firmu) ~2 měsíce provozu.
@@ -65,14 +76,17 @@ trafficu — je to legitimizace ("není to amatér"), ne lead-gen trychtýř.
 - **Modelová čísla nejsou reference.** `Cases` obsahuje modelové scénáře
   (problem/solution/metrics popsané jako "modelová", ne měřená), bez citací
   přisuzovaných vymyšlené osobě ("— majitel firmy" apod.).
-- **Primární CTA je jednotně "Objednat diagnostiku"** napříč webem —
-  `CTAStrip` instance, `Contact` formulář (submit button), `CTAStrip.astro`
-  default prop. Telefon/email v kontaktní kartě jsou sekundární kanál, ne
-  samostatná CTA ("domluvit hovor" apod.). Nezavádět jinou formulaci CTA bez
-  zadání.
+- **Primární CTA titulky je „Poptat školení"** (Nav, Hero „Poptat školení
+  pro firmu", StickyCTA). V bloku `#ai-asistent` a na `/ai-pro-firmy` je CTA
+  „Objednat diagnostiku". Kontakt je **jeden formulář** se selectem „Mám
+  zájem o" (`INTERESTS` v `src/data/site.ts`). Text submit tlačítka se řídí
+  vybraným zájmem. Tlačítka formulář předvyplňují odkazem
+  `?zajem=<id>&kurz=<id>#kontakt` (helper `contactHref`). Telefon/e-mail
+  v kontaktní kartě jsou sekundární kanál, ne samostatná CTA. Nezavádět
+  jinou formulaci CTA bez zadání.
 - **Profesní historie je faktický základ diagnostické důvěryhodnosti**,
-  použitá v `About.astro` (organizace, role), `Services.astro` (školení od
-  2001), `FAQ.astro` (vendor lock-in u SZIF). Kanonický zdroj je Honzův
+  použitá v `About.astro` (sekce Lektor: organizace, role, školím od 2001),
+  `FAQ.astro` (vendor lock-in u SZIF). Kanonický zdroj je Honzův
   LinkedIn/CV: 2022–dnes nezávislý konzultant; 2018–2022 E.ON (Business
   Architect, shared platforms); 2014–2018 RWE IT Czech (Manager, Cross
   Applications); 2013–2014 RWE IS Czech (IT Team Lead); 2011–2013 T-Systems
@@ -91,9 +105,9 @@ trafficu — je to legitimizace ("není to amatér"), ne lead-gen trychtýř.
 1. **Statický render je nepřekročitelný požadavek.** `npm run build` musí
    vyprodukovat `dist/index.html`, kde je veškerý textový obsah (nadpisy,
    ceník, popisky) přímo v HTML — ne za JS. Ověřuje se gripem, viz níž.
-2. **Žádný framework runtime na produkci.** Interaktivní sekce (JarvisDemo,
-   DayWith timeline, Services/Cases taby, Calculator, FitCheck kvíz, StickyCTA,
-   Contact formulář) jsou vanilla JS v `<script>` tagu uvnitř příslušné
+2. **Žádný framework runtime na produkci.** Interaktivní sekce (Courses filtr,
+   Terms odběr, JarvisDemo, DayWith timeline, Services/Cases taby, Calculator,
+   FitCheck kvíz, StickyCTA, Contact formulář) jsou vanilla JS v `<script>` tagu uvnitř příslušné
    `.astro` komponenty. FAQ je čisté `<details>`, bez JS vůbec.
 3. **Barvy a fonty jen z tokenů** v `src/styles/global.css` /
    `docs/DESIGN_SYSTEM.md`. Chybí-li token — zeptej se, nevymýšlej.
@@ -112,7 +126,11 @@ trafficu — je to legitimizace ("není to amatér"), ne lead-gen trychtýř.
    vymyšlené citace klientů.
 5. **Jazyk webu je čeština:** `<html lang="cs">`, veškerý copy česky.
 6. **Kontaktní formulář** posílá `POST` na `https://n8n.janagi.org/webhook/contact`
-   (FormData) přímo z prohlížeče — žádný server endpoint, žádný skrytý klíč.
+   (FormData) přímo z prohlížeče, bez server endpointu a bez skrytého klíče.
+   Pole `site_id`, `name`, `email`, `message`, `website` (honeypot) zůstávají.
+   Nová pole (`company`, `phone`, `interest`, `course`, `people`) jdou navíc
+   a zároveň se vypisují do `message`. Odběr „Hlídat termíny" (`Terms.astro`)
+   používá stejný webhook s `interest=hlidat-terminy`.
 7. **JarvisDemo je simulace**, ne reálné API volání. Vzorové dotazy mají
    předpřipravené odpovědi, vlastní dotaz dostane statickou fallback odpověď.
    (Historicky se zkoušelo `window.claude.complete()` — Claude Artifacts API,
@@ -123,36 +141,47 @@ trafficu — je to legitimizace ("není to amatér"), ne lead-gen trychtýř.
 ```
 src/
 ├── pages/
-│   └── index.astro           # homepage, celá statická
+│   ├── index.astro            # titulka: školení → #ai-asistent → lektor → FAQ → kontakt
+│   └── ai-pro-firmy.astro     # celý obsah o diagnostice a AI asistentovi (dřívější titulka)
 ├── layouts/
-│   └── Layout.astro           # <html lang="cs">, head, fonty, dark-mode init script, OG tagy
+│   └── Layout.astro           # <html lang="cs">, head, OG/Twitter, JSON-LD (@graph), dark-mode init
+├── data/
+│   ├── site.ts                # kontakty, odkazy, INTERESTS, contactHref(), webhook URL
+│   ├── courses.ts             # katalog kurzů (price: null = „Cena na dotaz")
+│   ├── terms.ts               # otevřené termíny (prázdné = „Nové termíny připravuji")
+│   ├── testimonials.ts        # citace účastníků (prázdné = blok skrytý)
+│   └── schema.ts              # schema.org Person / Course / Service
 ├── components/
-│   ├── Nav.astro               # + <script> pro scroll-shadow/mobile menu/theme toggle
-│   ├── Hero.astro               # copy + <script> pro JarvisDemo; H1 = diagnostika, ne Jarvis
-│   ├── NoBS.astro
-│   ├── Services.astro           # + <script> pro taby; pořadí = Diagnostika → Implementace → Školení
-│   ├── WhereItBreaks.astro      # "Kde se to obvykle láme"; mezi MagicVsOps a About
-│   ├── Process.astro            # 3 kroky podél jednotné časové osy (diagnostika → implementace → provoz)
-│   ├── CTAStrip.astro           # props: title, sub, btn, href, variant
-│   ├── DayWith.astro            # + <script> pro klikací timeline; žije až za Services/Process
-│   ├── Cases.astro              # + <script> pro taby; modelové scénáře, bez citací
-│   ├── Calculator.astro         # + <script> pro slidery/live přepočet; ROI v měsících, konzervativní koeficienty
-│   ├── FitCheck.astro           # + <script> pro kvíz; id="rychly-test" (ne "diagnostika" — to je název služby)
-│   ├── MagicVsOps.astro
-│   ├── About.astro
-│   ├── ForWhom.astro
+│   ├── Nav.astro               # prop home; + <script> scroll/mobile menu/theme toggle
+│   ├── Hero.astro              # školení: H1 + karta „Co se lidi naučí"
+│   ├── Crossroads.astro        # rozcestník 3 karet (školení / diagnostika / asistent)
+│   ├── Objections.astro        # „Nástroj máte. Chybí návod…" + 4 námitky
+│   ├── Courses.astro           # #skoleni, katalog + <script> filtr (aria-pressed)
+│   ├── TrainingPaths.astro     # pro firmy / pro jednotlivce
+│   ├── Terms.astro             # #terminy + <script> odběr „Hlídat termíny"
+│   ├── TrainingProcess.astro   # 4 kroky školení
+│   ├── AssistantIntro.astro    # #ai-asistent předěl (variant home = h2, page = h1); klíčová věta
+│   ├── Process.astro           # 3 kroky podél jednotné časové osy
+│   ├── Services.astro          # + <script> taby; Diagnostika → Implementace
 │   ├── Pricing.astro
-│   ├── FAQ.astro                # čisté <details>, bez JS
-│   ├── Editorial.astro
-│   ├── Contact.astro            # + <script> pro validaci a fetch na n8n webhook
-│   ├── Footer.astro
-│   └── StickyCTA.astro          # + <script> pro scroll listener
+│   ├── AssistantDemo.astro     # obal pro JarvisDemo
+│   ├── JarvisDemo.astro        # + <script> simulace chatu (dřív v Hero)
+│   ├── MagicVsOps.astro
+│   ├── AssistantMore.astro     # odkazy na bloky na /ai-pro-firmy
+│   ├── About.astro             # #lektor + citace z testimonials.ts
+│   ├── Projects.astro          # janagi.org, bohemi.fit
+│   ├── FAQ.astro               # čisté <details>, skupiny training/implementation (prop groups)
+│   ├── Contact.astro           # jeden formulář + <script> validace, předvyplnění, fetch na n8n
+│   ├── Footer.astro            # prop home
+│   ├── StickyCTA.astro         # props label/href + <script> scroll listener
+│   ├── Icon.astro              # inline SVG ikony (check, arrow, external, …)
+│   │   # jen na /ai-pro-firmy:
+│   ├── NoBS.astro, CTAStrip.astro, DayWith.astro, Cases.astro,
+│   ├── Calculator.astro, FitCheck.astro (id="rychly-test"),
+│   ├── WhereItBreaks.astro, ForWhom.astro (id="pro-koho"), Editorial.astro
 └── styles/
-    └── global.css               # @theme tokeny + base styly
+    └── global.css               # @theme tokeny + base styly; sekce „V2" = přestavba na školení
 ```
-
-Pořadí importů v `src/pages/index.astro` odráží pozicovací hierarchii (schopnost →
-nabídka/důkaz → implementace → filtr) a nekopíruje 1:1 pořadí souborů výše.
 
 `src/web/` obsahuje **referenční export starého SPA designu** (od Claude) —
 zdroj pravdy pro 1:1 obsah a vzhled při migraci, není součástí buildu.
@@ -178,6 +207,10 @@ grep -i "15 000" dist/index.html && echo "OK: cena implementace v HTML"
 grep -i "40 000" dist/index.html && echo "OK: cena diagnostiky v HTML"
 grep -i "Neplatíte za AI" dist/index.html && echo "OK: klíčová věta v HTML"
 grep -i "<h1" dist/index.html && echo "OK: h1 v HTML"
+grep -i "Váš tým už má AI agenty" dist/index.html && echo "OK: H1 školení v HTML"
+grep -i "AI agenti v praxi" dist/index.html && echo "OK: katalog kurzů v HTML"
+grep -i "application/ld+json" dist/index.html && echo "OK: JSON-LD"
+grep -i "40 000" dist/ai-pro-firmy/index.html && echo "OK: podstránka postavená"
 grep -ci "zdarma" dist/index.html   # musí být ≤ 1 v celém webu
 ```
 

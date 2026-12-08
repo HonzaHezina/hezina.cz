@@ -12,7 +12,8 @@
 
 ## Esence značky
 
-Jan Hezina — diagnostika a AI pro malé a střední firmy. Hlavní kompetence je
+Jan Hezina: školení AI agentů pro firmy a týmy, k tomu diagnostika a AI
+asistenti pro malé a střední firmy (od 2026-12 je titulka o školení, viz `/CLAUDE.md`). Hlavní kompetence je
 umět přečíst systém a najít, kde se to reálně láme; "Jarvis" je až popis
 toho, co se staví *poté*, co diagnostika potvrdí, že to dává smysl (viz
 pozicování v `/CLAUDE.md`). Věcné, no-nonsense, důvěryhodné. Konkrétní čísla
@@ -38,6 +39,19 @@ Světlý režim výchozí, tmavý přes `:root[data-theme="dark"]` (přepínač 
 | `--blue-deep` / `bg-blue-deep` | `0.36 0.13 254` | `0.78 0.13 235` | hover primárního CTA |
 | `--blue-soft` / `bg-blue-soft` | `0.94 0.025 252` | `0.28 0.06 252` | jemné pozadí (chip, badge) |
 | `--blue-glow` | `0.78 0.12 230` | `0.78 0.14 230` | eyebrow tečka, kontaktní accent |
+| `--surface-ink` | `0.20 0.024 255` | `0.11 0.014 255` | tmavá plocha v obou režimech: karta „Co se lidi naučí", předěl `#ai-asistent`, zvýrazněný kurz |
+| `--surface-ink-raised` | `0.25 0.024 255` | `0.17 0.016 255` | hover / vnořená plocha na `--surface-ink` |
+| `--on-ink` | `0.97 0.004 250` | (stejné) | text na `--surface-ink` |
+| `--on-ink-soft` | `0.80 0.012 250` | (stejné) | sekundární text na `--surface-ink` |
+| `--on-ink-mute` | `0.68 0.014 250` | (stejné) | popisky na `--surface-ink` |
+| `--on-ink-line` | `0.34 0.022 255` | `0.28 0.020 255` | linky na `--surface-ink` |
+| `--on-ink-accent` | `0.80 0.11 232` | (stejné) | štítky a ikony na `--surface-ink` |
+
+**Změny 2026-12:** `--ink-mute` (light) 0.58 → 0.52 kvůli kontrastu ≥ 4.5:1.
+Tokeny `--surface-ink*` a `--on-ink*` jsou odvozené z dřívějších natvrdo
+psaných hodnot u `.contact` / `.cta-strip--dark`. Nové komponenty berou
+tmavé plochy jen z nich. Starší CSS ještě obsahuje natvrdo psané `oklch()`,
+postupně je převádět.
 
 **Pravidlo:** nová barva nevzniká ad-hoc v komponentě. Chybí-li token, přidej ho
 sem nejdřív a zdůvodni proč — nehardcoduj `oklch()`/hex přímo do `.astro` souboru.
@@ -61,6 +75,7 @@ mono kombinaci — je to záměrná součást stávajícího designu, nešaháme
 
 ## Spacing & layout
 
+- Vertikální rytmus sekcí (od 2026-12): `--section-y: clamp(64px, 8.5vw, 112px)`
 - `--container-page: 1180px` — max šířka obsahu (třída `.container`, `mx-auto` + `clamp(20px,4vw,48px)` padding)
 - Vertikální rytmus sekcí: `.section { padding-block: clamp(72px, 11vw, 144px) }`
 - Radius: `--radius-sm: 8px` (malé prvky), `--radius-md: 14px` (karty), `--radius-lg: 22px` (velké panely, hero card)
@@ -69,7 +84,9 @@ mono kombinaci — je to záměrná součást stávajícího designu, nešaháme
 
 - **Primární CTA** (`.btn--primary` / `.btn--blue`): `bg-blue` pozadí, bílý/cream text, pill nebo `radius-md`, hover `bg-blue-deep`, šipka `→` jako suffix span.
 - **Ghost tlačítko** (`.btn--ghost`): outline `border-line-strong`, transparentní pozadí, hover tmavší border.
-- **Eyebrow label**: malý mono/uppercase label s tečkou (`<span class="dot">`) v `--blue-glow`, nad každým `<h2>` sekce.
+- **Eyebrow label**: malý mono/uppercase label nad `<h2>`. Od 2026-12 bez tečky (`.dot` je skrytá) a ne u každé sekce. Rytmus se střídá.
+- **Split head** (`.split-head`): h2 vlevo, lead vpravo. Nadpis je jedna věta, bez vynuceného `<br>`.
+- **Ikony** (`Icon.astro`): inline SVG, stroke, `currentColor`. Místo textových ✓ → ↗.
 - **Section head**: eyebrow → h2 → krátký lead odstavec, `text-ink-soft`, max ~60ch šířka.
 - **Tab/pill přepínače** (Services, Cases): aktivní stav `border-blue` + `box-shadow` glow, neaktivní `border-line`.
 - **Karta** (`.price-card`, `.jarvis-card`, `.benefit-preview`): `bg-bg-card`, `border-line`, `radius-lg`, jemný stín.
@@ -83,8 +100,8 @@ Decentní přechody (150–300 ms) na hover/aktivní stavech. Respektovat
 ## Interaktivita — bez frameworku
 
 Web je **maximálně statický**. Žádný React/Vue na produkci — interaktivní
-sekce (JarvisDemo, DayWith, Services, Cases, Calculator, FitCheck, StickyCTA,
-Contact) jsou statický Astro markup + vanilla JS v jednom `<script>` tagu dané
+sekce (Courses filtr, Terms odběr, JarvisDemo, DayWith, Services, Cases,
+Calculator, FitCheck, StickyCTA, Contact) jsou statický Astro markup + vanilla JS v jednom `<script>` tagu dané
 komponenty. FAQ je čisté `<details>`/`<summary>`, bez JS.
 
 ## Pre-delivery checklist

@@ -1,19 +1,28 @@
 ---
+import { contactHref } from '../data/site';
+
+interface Props {
+  /** false na podstránkách: odkazy pak míří na sekce titulky (/#…). */
+  home?: boolean;
+}
+const { home = true } = Astro.props;
+const base = home ? '' : '/';
+
 const links: [string, string][] = [
-  ['#sluzby', 'Co nabízím'],
-  ['#den', 'Jak to vypadá'],
-  ['#rychly-test', 'Je to pro vás?'],
-  ['#cena', 'Cena'],
-  ['#kontakt', 'Kontakt'],
+  [`${base}#skoleni`, 'Školení'],
+  [`${base}#terminy`, 'Termíny'],
+  [`${base}#ai-asistent`, 'AI asistent pro firmu'],
+  [`${base}#lektor`, 'Lektor'],
+  ['#kontakt', 'Kontakt'], // kontaktní formulář je na obou stránkách
 ];
+const ctaHref = base + contactHref('skoleni-firma');
 ---
 
 <header class="nav" id="nav">
   <div class="container nav__inner">
-    <a href="#top" class="brand" id="nav-brand-link">
-      <span class="brand__mark">JH</span>
+    <a href={home ? '#top' : '/'} class="brand" id="nav-brand-link" aria-label="Jan Hezina, úvod">
+      <span class="brand__mark" aria-hidden="true">JH</span>
       <span>Jan Hezina</span>
-      <span class="brand__sub">— AI pro firmu</span>
     </a>
 
     <nav class="nav__links" aria-label="Sekce">
@@ -59,18 +68,25 @@ const links: [string, string][] = [
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
-      <a href="#kontakt" class="btn btn--ghost btn--sm">Objednat diagnostiku</a>
-      <button class="nav__burger" id="nav-burger" aria-label="Otevřít menu" aria-expanded="false">
+      <a href={ctaHref} class="btn btn--blue btn--sm nav__cta-btn">Poptat školení</a>
+      <button
+        type="button"
+        class="nav__burger"
+        id="nav-burger"
+        aria-label="Otevřít menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
         <span></span>
       </button>
     </div>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobile-menu">
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
   {links.map(([h, l]) => <a href={h}>{l}</a>)}
-  <a href="#kontakt" style="color: var(--blue-deep); font-weight: 600">Objednat diagnostiku →</a>
-</div>
+  <a href={ctaHref} class="btn btn--blue btn--lg mobile-menu__cta">Poptat školení <span class="arrow">→</span></a>
+</nav>
 
 <script>
   const nav = document.getElementById('nav');

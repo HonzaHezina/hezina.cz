@@ -1,0 +1,43 @@
+---
+const STEPS = [
+  {
+    title: 'Poptávka',
+    body: 'Napíšete pár vět o týmu a o tom, s čím zápasí. Odpovím do 24 hodin.',
+  },
+  {
+    title: 'Hovor 20 min',
+    body: 'Projdeme úkoly, na kterých budeme pracovat, a vybereme kurz. Když školení nedává smysl, řeknu to.',
+  },
+  {
+    title: 'Školení na vašich úkolech',
+    body: 'Prakticky, v malé skupině. Každý si odnese agenta, kterého si sám postavil.',
+  },
+  {
+    title: 'Měsíc podpory',
+    body: 'Když se něco po školení zasekne, napíšete mi a projdeme to spolu.',
+  },
+];
+---
+
+<section class="section section--soft" id="jak-skolim">
+  <div class="container">
+    <div class="split-head">
+      <div>
+        <span class="eyebrow">Jak školení probíhá</span>
+        <h2>Čtyři kroky. Ten poslední přijde až po školení.</h2>
+      </div>
+    </div>
+
+    <ol class="timeline">
+      {
+        STEPS.map((s, i) => (
+          <li class="timeline__step">
+            <span class="timeline__num mono">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

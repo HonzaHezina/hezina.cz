@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import { contactHref } from '../data/site';
+
+const PATHS = [
+  {
+    kicker: 'Pro firmy',
+    title: 'Uzavřená skupina pro váš tým',
+    points: [
+      'Jen vaši lidé, žádní cizí účastníci',
+      'Pracujeme na vašich datech a úkolech',
+      'Před školením 20min úvodní hovor',
+      'Platba na fakturu',
+    ],
+    cta: 'Poptat školení pro firmu',
+    href: contactHref('skoleni-firma'),
+    primary: true,
+  },
+  {
+    kicker: 'Pro jednotlivce',
+    title: 'Otevřený termín',
+    points: [
+      'Skupina 6–12 lidí z různých firem',
+      'Přinesete si vlastní úkol',
+      'Platba převodem nebo QR kódem',
+    ],
+    cta: 'Vybrat termín',
+    href: '#terminy',
+    primary: false,
+  },
+];
+---
+
+<section class="section section--tight" aria-labelledby="paths-title">
+  <div class="container">
+    <h2 class="sr-only" id="paths-title">Dvě cesty ke školení</h2>
+    <div class="paths">
+      {
+        PATHS.map((p) => (
+          <div class={'path' + (p.primary ? ' path--primary' : '')}>
+            <span class="path__kicker mono">{p.kicker}</span>
+            <h3>{p.title}</h3>
+            <ul class="path__list">
+              {p.points.map((x) => (
+                <li>
+                  <Icon name="check" size={16} />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={p.href} class={'btn btn--lg ' + (p.primary ? 'btn--blue' : 'btn--ghost')}>
+              {p.cta} <span class="arrow">→</span>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

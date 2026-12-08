@@ -1,22 +1,55 @@
 ---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  home?: boolean;
+}
+const { home = true } = Astro.props;
+const base = home ? '' : '/';
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
-  <div class="container footer__inner">
-    <div>
-      © {year} Jan Hezina · hezina.cz · architektura je veřejná — <a
-        href="https://janagi.org"
-        target="_blank"
-        rel="noopener"
-        style="border-bottom: 1px solid currentColor">janAGI</a
-      >
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <p class="footer__name">Jan Hezina</p>
+        <p>Školení AI agentů pro firmy a týmy. Diagnostika a AI asistenti na míru.</p>
+        <p class="footer__vat">Ceny bez DPH.</p>
+      </div>
+
+      <nav aria-label="Kontakt">
+        <p class="footer__head mono">Kontakt</p>
+        <ul>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+          <li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn <Icon name="external" size={13} /></a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Web">
+        <p class="footer__head mono">Web</p>
+        <ul>
+          <li><a href={`${base}#skoleni`}>Školení</a></li>
+          <li><a href={`${base}#terminy`}>Termíny</a></li>
+          <li><a href="/ai-pro-firmy">AI asistent pro firmu</a></li>
+          <li><a href={`${base}#lektor`}>Lektor</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Další projekty">
+        <p class="footer__head mono">Další projekty</p>
+        <ul>
+          <li><a href={SITE.janagi} target="_blank" rel="noopener">janagi.org <Icon name="external" size={13} /></a></li>
+          <li><a href={SITE.bohemi} target="_blank" rel="noopener">bohemi.fit <Icon name="external" size={13} /></a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="footer__links">
-      <a href="#sluzby">Co nabízím</a>
-      <a href="#cena">Cena</a>
-      <a href="#kontakt">Kontakt</a>
-      <a href="https://www.linkedin.com/in/jan-hezina/" target="_blank" rel="noopener">LinkedIn ↗</a>
+
+    <div class="footer__bottom">
+      <span>© {year} Jan Hezina · hezina.cz</span>
+      <span>Architektura asistentů je veřejná: <a href={SITE.janagi} target="_blank" rel="noopener">janAGI</a></span>
     </div>
   </div>
 </footer>

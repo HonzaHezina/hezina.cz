@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import { AUDIENCES, COURSES, formatPrice } from '../data/courses';
+import { contactHref } from '../data/site';
+---
+
+<section class="section section--soft" id="skoleni">
+  <div class="container">
+    <div class="split-head">
+      <div>
+        <span class="eyebrow">Katalog školení</span>
+        <h2>Vyberte kurz podle toho, kdo se bude učit.</h2>
+      </div>
+      <p>
+        Každý kurz stavím na úkolech vašeho týmu, ne na ukázkách z prezentace. Obsah doladíme na úvodním hovoru.
+      </p>
+    </div>
+
+    <div class="course-filter" role="group" aria-label="Filtrovat kurzy podle publika" id="course-filter">
+      {
+        AUDIENCES.map((a, i) => (
+          <button type="button" class="chip" data-filter={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {a.label}
+          </button>
+        ))
+      }
+    </div>
+    <p class="sr-only" aria-live="polite" id="course-count"></p>
+
+    <ul class="courses" id="courses">
+      {
+        COURSES.map((c) => (
+          <li class={'course' + (c.featured ? ' course--featured' : '')} data-audience={c.audience.join(' ')}>
+            <div class="course__top">
+              <span class="course__tag mono">{c.tag}</span>
+              <span class="course__duration mono">{c.duration}</span>
+            </div>
+            <h3 class="course__title">{c.title}</h3>
+            <p class="course__for">{c.forWhom}</p>
+            <ul class="course__points">
+              {c.points.map((p) => (
+                <li>
+                  <Icon name="check" size={16} class="course__check" />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="course__bottom">
+              <p class="course__price">
+                {c.price ? (
+                  <>
+                    <strong>{formatPrice(c.price)}</strong>
+                    {c.priceNote && <span> / {c.priceNote}</span>}
+                  </>
+                ) : (
+                  <strong>Cena na dotaz</strong>
+                )}
+              </p>
+              <div class="course__actions">
+                <a
+                  href={contactHref('skoleni-firma', c.id)}
+                  class={'btn btn--sm ' + (c.featured ? 'btn--light' : 'btn--blue')}
+                  aria-label={`Chci kurz ${c.title} pro firmu`}
+                >
+                  Chci pro firmu
+                </a>
+                <a href="#terminy" class="btn btn--sm btn--ghost" aria-label={`Termíny kurzu ${c.title}`}>
+                  Termíny
+                </a>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="price-note">Ceny bez DPH. Kurz pro firmu je uzavřená skupina jen pro váš tým.</p>
+  </div>
+</section>
+
+<script>
+  const filter = document.getElementById('course-filter') as HTMLElement;
+  const cards = document.querySelectorAll<HTMLElement>('#courses > .course');
+  const count = document.getElementById('course-count') as HTMLElement;
+
+  filter.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+    if (!btn) return;
+    const f = btn.dataset.filter ?? 'all';
+    filter.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = f === 'all' || (card.dataset.audience ?? '').split(' ').includes(f);
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    count.textContent = `Zobrazeno ${shown} z ${cards.length} kurzů.`;
+  });
+</script>

@@ -1,16 +1,51 @@
 ---
-const FAQ_ITEMS = [
+// Dvě skupiny: školení (nové, 2026-12) a implementace (stávajících 8 otázek).
+// Čisté <details>, bez JS (CLAUDE.md, pravidlo 2).
+interface Props {
+  /** Na /ai-pro-firmy jen otázky k implementaci. */
+  groups?: ('training' | 'implementation')[];
+}
+const { groups = ['training', 'implementation'] } = Astro.props;
+
+const TRAINING_FAQ = [
+  {
+    q: 'Proč i OpenClaw a ne jen Microsoft nebo Meta?',
+    a: 'Copilot i ChatGPT jsou černé skříňky: vidíte výsledek, ale ne, co agent udělal a proč. Otevřený agent je skleněná skříňka. Je vidět, jaký dostal kontext, jaké nástroje volal a kde se spletl. Na něm se nejlíp naučíte, jak agenti fungují. Pak to snáz poznáte i u nástroje, který máte ve firmě.',
+  },
+  {
+    q: 'Potřebuje tým technické znalosti?',
+    a: 'Ne. Kurzy pro netechnické týmy počítají s tím, že lidé umí napsat e-mail a pracovat s dokumenty. Technické kurzy (automatizace, coding agenti) jsou v katalogu zvlášť a jsou tak označené.',
+  },
+  {
+    q: 'Máme M365 Copilot nebo ChatGPT Enterprise. Má to smysl?',
+    a: 'Ano, právě pro vás. Licence ještě neznamená, že ji lidé umí používat. Školení postavím na nástroji, který máte, a ukážu, kde jsou jeho hranice.',
+  },
+  {
+    q: 'Online, nebo osobně?',
+    a: 'Obojí. U vás ve firmě je to lepší pro tým, který spolu denně pracuje. Online funguje pro týmy, které nesedí na jednom místě. Domluvíme se na úvodním hovoru.',
+  },
+  {
+    q: 'Můžeme pracovat s vlastními daty?',
+    a: 'Ano, pracujeme na vašich úkolech. Předem se domluvíme, co je v pořádku použít a co ne. Citlivé údaje nahradíme ukázkovými, aby nic neodešlo tam, kam nemá.',
+  },
+  {
+    q: 'Co když se to po školení zasekne?',
+    a: 'Měsíc po školení mi můžete psát. Když agent nedělá, co má, projdeme to spolu.',
+  },
+];
+
+const IMPLEMENTATION_FAQ = [
   {
     q: 'Kde budou naše data? Neutečou někam ven?',
-    a: 'Data zůstávají u vás — buď přímo na vašem serveru, nebo v cloudu, který vám patří. AI model k nim přistupuje, ale nic neukládá ven. Můžeme nasadit i variantu, kde model běží lokálně, bez internetu. Smlouva o ochraně dat je samozřejmostí.',
+    a: 'Data zůstávají u vás. Buď přímo na vašem serveru, nebo v cloudu, který vám patří. AI model k nim přistupuje, ale nic neukládá ven. Můžeme nasadit i variantu, kde model běží lokálně, bez internetu. Smlouva o ochraně dat je samozřejmostí.',
   },
   {
     q: 'Co když AI udělá chybu nebo pošle něco, co neměla?',
-    a: 'AI nikdy nic neodesílá sama. Citlivé kroky — emaily klientům, schvalování faktur, změny smluv — vždy projdou vámi nebo pověřenou osobou. AI navrhne, vy schválíte. Žádné překvapení.',
+    a: 'AI nikdy nic neodesílá sama. Citlivé kroky (emaily klientům, schvalování faktur, změny smluv) vždy projdou vámi nebo pověřenou osobou. AI navrhne, vy schválíte. Žádné překvapení.',
   },
   {
     q: 'Co když přestaneme spolupracovat?',
-    a: 'Žádný vendor lock-in. Předám vám runbook, přístupy, dokumentaci. Systém běží dál, i kdybych zítra zmizel. Můžete najmout jiného konzultanta, převzít to interně, nebo vypnout. Vaše rozhodnutí. Vendor lock jsem rozplétal jako ředitel IT ve státní agentuře. Vím, jak se do něj firmy dostanou — proto ho nestavím.',
+    a: 'Žádný vendor lock-in. Předám vám runbook, přístupy, dokumentaci. Systém běží dál, i kdybych zítra zmizel. Můžete najmout jiného konzultanta, převzít to interně, nebo vypnout. Vaše rozhodnutí. Vendor lock jsem rozplétal jako ředitel IT ve státní agentuře. Vím, jak se do něj firmy dostanou, a proto ho nestavím.',
   },
   {
     q: 'Splňuje to GDPR a české zákony?',
@@ -18,51 +53,63 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Kolik to ve skutečnosti stojí dohromady?',
-    a: 'Implementace: 50 000 Kč jednorázové nastavení + 15 000 Kč měsíčně. Tečka. Žádné skryté poplatky, žádné účtování za dotazy ani uživatele. Po roce platíte 230 000 Kč. Doporučený vstupní bod je diagnostika za 40 000 Kč — dá se přeskočit, ale pokud budeme pokračovat implementací, cena diagnostiky se odečte.',
+    a: 'Implementace: 50 000 Kč jednorázové nastavení + 15 000 Kč měsíčně. Tečka. Žádné skryté poplatky, žádné účtování za dotazy ani uživatele. Po roce platíte 230 000 Kč. Doporučený vstupní bod je diagnostika za 40 000 Kč. Dá se přeskočit, ale pokud budeme pokračovat implementací, cena diagnostiky se odečte.',
   },
   {
     q: 'Náš tým není technický. Zvládne to používat?',
-    a: 'AI ovládáte stejně jako kohokoli jiného — píšete mu (nebo mluvíte) přirozenou češtinou. Zaučení trvá 1–2 hodiny. Pokud někdo umí napsat email, zvládne i Jarvise. Postupně se i AI učí, jak váš tým mluví.',
+    a: 'AI ovládáte stejně jako kohokoli jiného: píšete mu (nebo mluvíte) přirozenou češtinou. Zaučení trvá 1–2 hodiny. Pokud někdo umí napsat email, zvládne i Jarvise. Postupně se i AI učí, jak váš tým mluví.',
   },
   {
     q: 'Za jak dlouho uvidíme výsledek?',
-    a: 'Diagnostika trvá ~1 týden. Pokud dává smysl pokračovat, první funkční verze asistenta běží 2–4 týdny od podpisu. Plný efekt — kdy AI zná vaši firmu — přichází po ~2 měsících provozu.',
+    a: 'Diagnostika trvá ~1 týden. Pokud dává smysl pokračovat, první funkční verze asistenta běží 2–4 týdny od podpisu. Plný efekt, kdy AI zná vaši firmu, přichází po ~2 měsících provozu.',
   },
   {
     q: 'Co když chceme přidat další věci později?',
     a: 'O to to celé je. Začínáme malým funkčním kouskem, který se vyplatí, a každý měsíc přidáváme další. V kvartální revizi se rozhodneme, co dává smysl dál. Vy řídíte tempo.',
   },
 ];
+
+const GROUPS = [
+  { id: 'training', title: 'Ke školení', items: TRAINING_FAQ },
+  { id: 'implementation', title: 'K diagnostice a AI asistentovi', items: IMPLEMENTATION_FAQ },
+].filter((g) => groups.includes(g.id as 'training' | 'implementation'));
 ---
 
 <section class="section" id="faq">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow"><span class="dot"></span>Časté dotazy</span>
-      <h2>Co se klienti<br />ptají nejčastěji.</h2>
-      <p>Otázky, které dostávám na prvním hovoru. Když nenajdete tu vaši, napište mi přímo — odpovím obratem.</p>
+    <div class="split-head">
+      <div>
+        <span class="eyebrow">Časté dotazy</span>
+        <h2>Na co se ptáte nejčastěji.</h2>
+      </div>
+      <p>Otázky z prvních hovorů. Když nenajdete tu svou, napište mi a odpovím obratem.</p>
     </div>
 
-    <div class="faq">
-      {
-        FAQ_ITEMS.map((item, i) => (
-          <details class="faq__item" name="faq" open={i === 0}>
-            <summary class="faq__summary">
-              <span class="faq__num mono">{String(i + 1).padStart(2, '0')}</span>
-              <span class="faq__q">{item.q}</span>
-              <span class="faq__chev" aria-hidden="true">
-                +
-              </span>
-            </summary>
-            <div class="faq__a">{item.a}</div>
-          </details>
-        ))
-      }
-    </div>
+    {
+      GROUPS.map((g, gi) => (
+        <div class="faq-group">
+          {GROUPS.length > 1 && <h3 class="faq-group__title">{g.title}</h3>}
+          <div class="faq">
+            {g.items.map((item, i) => (
+              <details class="faq__item" name={`faq-${g.id}`} open={gi === 0 && i === 0}>
+                <summary class="faq__summary">
+                  <span class="faq__num mono">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="faq__q">{item.q}</span>
+                  <span class="faq__chev" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <div class="faq__a">{item.a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))
+    }
 
     <div class="faq__cta">
       <p>Vaše otázka tu není?</p>
-      <a href="#kontakt" class="btn btn--ghost">Napište mi →</a>
+      <a href="#kontakt" class="btn btn--ghost">Napište mi <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
