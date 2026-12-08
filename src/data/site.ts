@@ -1,4 +1,4 @@
-// Kontakty a odkazy sdílené napříč komponentami (Nav, Contact, Footer, Projects,
+// Kontakty a odkazy sdílené napříč komponentami (Nav, Contact, Footer, About,
 // JSON-LD v Layoutu). Jedno místo, aby se e-mail nebo telefon nikdy nerozešly.
 
 export const SITE = {

@@ -13,7 +13,7 @@ const PATHS = [
       '1 000 Kč za osobu, platba převodem nebo QR kódem',
     ],
     cta: 'Vybrat termín',
-    href: '#terminy',
+    href: '/#terminy',
     primary: true,
   },
   {
@@ -32,10 +32,15 @@ const PATHS = [
 ];
 ---
 
-<section class="section section--tight" aria-labelledby="paths-title">
+<section class="section" id="pro-firmy" aria-labelledby="paths-title">
   <div class="container">
-    <h2 class="sr-only" id="paths-title">Dvě cesty ke školení</h2>
-    <div class="paths">
+    <div class="split-head">
+      <div>
+        <span class="eyebrow">Dvě cesty</span>
+        <h2 id="paths-title">Kurz pro sebe, nebo pro celý tým?</h2>
+      </div>
+    </div>
+    <div class="paths" style="margin-top: 40px">
       {
         PATHS.map((p) => (
           <div class={'path' + (p.primary ? ' path--primary' : '')}>

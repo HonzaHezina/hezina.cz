@@ -25,7 +25,8 @@ ne jako framework island.
 > Hero → Courses → Terms → About (lektor) → FAQ (jen školení) →
 > AssistantTeaser (#ai-asistent, odkaz na /ai-pro-firmy) → Contact. Nové
 > sekce na titulku přidávat jen se zadáním. Vysvětlující obsah patří na
-> `/ai-pro-firmy`.
+> podstránky: školení → `/jak-skolim` (odkaz pod katalogem), diagnostika
+> a asistent → `/ai-pro-firmy`.
 >
 > **Od 2026-12 (přestavba na školení):** hlavní nabídka titulky je **školení
 > AI agentů**. Diagnostika a implementace AI asistenta zůstávají, ale jako
@@ -152,7 +153,8 @@ studeného trafficu. Je to legitimizace („není to amatér"), ne lead-gen tryc
 src/
 ├── pages/
 │   ├── index.astro            # titulka: hero → kurzy → termíny → lektor → FAQ → teaser pro firmy → kontakt
-│   └── ai-pro-firmy.astro     # celý obsah o diagnostice a AI asistentovi (dřívější titulka)
+│   ├── ai-pro-firmy.astro     # celý obsah o diagnostice a AI asistentovi (dřívější titulka) + PageToc
+│   └── jak-skolim.astro       # průběh kurzů, námitky, pro sebe vs. pro tým, FAQ (odkaz z katalogu na titulce)
 ├── layouts/
 │   └── Layout.astro           # <html lang="cs">, head, OG/Twitter, JSON-LD (@graph), dark-mode init
 ├── data/
@@ -164,12 +166,8 @@ src/
 ├── components/
 │   ├── Nav.astro               # prop home; + <script> scroll/mobile menu/theme toggle
 │   ├── Hero.astro              # školení: H1 + karta „Co se naučíte"
-│   ├── Crossroads.astro        # rozcestník 3 karet (školení / diagnostika / asistent)
-│   ├── Objections.astro        # „Nástroj máte. Chybí návod…" + 4 námitky
 │   ├── Courses.astro           # #skoleni, katalog + <script> filtr (aria-pressed)
-│   ├── TrainingPaths.astro     # pro firmy / pro jednotlivce
 │   ├── Terms.astro             # #terminy + <script> odběr „Hlídat termíny"
-│   ├── TrainingProcess.astro   # 4 kroky školení
 │   ├── AssistantTeaser.astro   # #ai-asistent na titulce: kompaktní karta s cenami + odkaz na /ai-pro-firmy
 │   ├── AssistantIntro.astro    # hlavička /ai-pro-firmy (variant page = h1); klíčová věta
 │   ├── Process.astro           # 3 kroky podél jednotné časové osy
@@ -178,17 +176,15 @@ src/
 │   ├── AssistantDemo.astro     # obal pro JarvisDemo
 │   ├── JarvisDemo.astro        # + <script> simulace chatu (dřív v Hero)
 │   ├── MagicVsOps.astro
-│   ├── AssistantMore.astro     # odkazy na bloky na /ai-pro-firmy
 │   ├── About.astro             # #lektor + citace z testimonials.ts
-│   ├── Projects.astro          # janagi.org, bohemi.fit
 │   ├── FAQ.astro               # čisté <details>, skupiny training/implementation (prop groups)
 │   ├── Contact.astro           # jeden formulář + <script> validace, předvyplnění, fetch na n8n
 │   ├── Footer.astro            # prop home
 │   ├── StickyCTA.astro         # props label/href + <script> scroll listener
 │   ├── Icon.astro              # inline SVG ikony (check, arrow, external, …)
-│   │   # momentálně nepoužité (z titulky vyřazené při zkrácení, 2026-12):
-│   ├── Crossroads.astro, Objections.astro, TrainingPaths.astro,
-│   ├── TrainingProcess.astro, AssistantMore.astro, Projects.astro
+│   ├── PageToc.astro           # rychlá navigace po kotvách (na /ai-pro-firmy)
+│   │   # jen na /jak-skolim:
+│   ├── TrainingProcess.astro, Objections.astro, TrainingPaths.astro
 │   │   # jen na /ai-pro-firmy:
 │   ├── NoBS.astro, CTAStrip.astro, DayWith.astro, Cases.astro,
 │   ├── Calculator.astro, FitCheck.astro (id="rychly-test"),

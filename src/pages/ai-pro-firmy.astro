@@ -5,6 +5,7 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import AssistantIntro from '../components/AssistantIntro.astro';
+import PageToc from '../components/PageToc.astro';
 import NoBS from '../components/NoBS.astro';
 import Services from '../components/Services.astro';
 import Process from '../components/Process.astro';
@@ -34,6 +35,18 @@ import { personSchema, serviceSchemas } from '../data/schema';
   <Nav home={false} />
   <main id="main">
     <AssistantIntro variant="page" />
+    <PageToc
+      items={[
+        ['#sluzby', 'Služby a ceny'],
+        ['#proces', 'Jak to probíhá'],
+        ['#ukazka', 'Živá ukázka'],
+        ['#den', 'Den s Jarvisem'],
+        ['#reference', 'Modelové scénáře'],
+        ['#kalkulacka', 'Kalkulačka úspor'],
+        ['#rychly-test', 'Rychlý test'],
+        ['#faq', 'Časté dotazy'],
+      ]}
+    />
     <NoBS />
 
     <Services />

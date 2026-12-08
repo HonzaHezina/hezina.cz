@@ -3622,3 +3622,44 @@ div.about__body p + p { margin-top: 14px; }
 #lektor .about__creds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 480px) { #lektor .about__creds { grid-template-columns: minmax(0, 1fr); } }
 #cf-training:has(#cf-people-wrap[hidden]) { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- podstránky: hlavička, rychlá navigace, odkaz z katalogu ---------- */
+.page-head { padding: clamp(56px, 8vw, 104px) 0 clamp(40px, 5vw, 64px); }
+.page-head__title { margin-top: 14px; font-size: clamp(36px, 5vw, 60px); line-height: 1.05; }
+.page-head__lead { margin-top: 18px; max-width: 56ch; color: var(--ink-soft); font-size: clamp(17px, 1.5vw, 20px); }
+.page-head__ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 560px) { .page-head__ctas .btn { width: 100%; } }
+
+.toc { border-bottom: 1px solid var(--line); background: var(--bg); }
+.toc__inner { display: flex; align-items: center; gap: 8px 20px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+.toc__label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); }
+.toc__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.toc__list a {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0 12px;
+  border-radius: 999px;
+  font-size: 14px; color: var(--ink-soft); text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+.toc__list a:hover { background: var(--bg-soft); color: var(--ink); }
+@media (max-width: 640px) {
+  .toc__list { flex-wrap: nowrap; overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .toc__list a { white-space: nowrap; border: 1px solid var(--line); }
+}
+
+.courses__foot { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+.courses__foot .price-note { margin: 0; text-align: left; }
+.courses__more {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px;
+  font-weight: 500; font-size: 15px;
+  color: var(--blue-deep); text-decoration: none;
+}
+.courses__more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.courses__more svg { transition: transform .15s ease; }
+.courses__more:hover svg { transform: translateX(3px); }
+.toc__inner { flex-direction: column; align-items: flex-start; gap: 6px; }
+.toc__list { margin-left: -12px; }
+@media (max-width: 640px) { .toc__list { margin-left: 0; } }
+.timeline { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.toc__list a { padding: 0 10px; } .toc__list { margin-left: -10px; }

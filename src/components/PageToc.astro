@@ -1,0 +1,24 @@
+---
+// Rychlá navigace po sekcích dlouhé podstránky (/ai-pro-firmy). Prosté odkazy
+// na kotvy, bez JS.
+interface Props {
+  items: [href: string, label: string][];
+  label?: string;
+}
+const { items, label = 'Na této stránce' } = Astro.props;
+---
+
+<nav class="toc" aria-label={label}>
+  <div class="container toc__inner">
+    <span class="toc__label mono">{label}</span>
+    <ul class="toc__list">
+      {
+        items.map(([href, text]) => (
+          <li>
+            <a href={href}>{text}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>

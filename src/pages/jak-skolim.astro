@@ -1,0 +1,46 @@
+---
+// Podrobnosti ke školení, které se nevešly na krátkou titulku: průběh,
+// časté námitky, kurz pro sebe vs. pro tým. Titulka sem odkazuje z katalogu.
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import TrainingProcess from '../components/TrainingProcess.astro';
+import Objections from '../components/Objections.astro';
+import TrainingPaths from '../components/TrainingPaths.astro';
+import FAQ from '../components/FAQ.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import StickyCTA from '../components/StickyCTA.astro';
+import { personSchema } from '../data/schema';
+---
+
+<Layout
+  title="Jak školím: průběh kurzů AI agentů | Jan Hezina"
+  description="Jak probíhají krátké kurzy AI agentů: výběr kurzu, přihláška, práce na vlastním úkolu. Proč to nefunguje bez návodu a jak udělat kurz pro celý tým."
+  jsonLd={[personSchema]}
+>
+  <Nav home={false} />
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">Školení AI agentů</span>
+        <h1 class="page-head__title">Jak kurzy probíhají.</h1>
+        <p class="page-head__lead">
+          Krátce a prakticky: vyberete kurz, přijdete s vlastním úkolem a odejdete s agentem, který vám šetří čas.
+        </p>
+        <div class="page-head__ctas">
+          <a href="/#skoleni" class="btn btn--blue btn--lg">Vybrat kurz <span class="arrow">→</span></a>
+          <a href="/#terminy" class="btn btn--ghost btn--lg">Termíny</a>
+        </div>
+      </div>
+    </section>
+
+    <TrainingProcess />
+    <Objections />
+    <TrainingPaths />
+    <FAQ groups={['training']} />
+    <Contact />
+  </main>
+  <Footer home={false} />
+
+  <StickyCTA label="Vybrat kurz" href="/#skoleni" />
+</Layout>
